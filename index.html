@@ -3,20 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoodCard — เลือกบัตรให้คุ้มสุด</title>
+  <title>RoodCard — หาบัตรที่ให้ไมล์และเงินคืน (ปี 2570)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f5f7fa;
       --surface: #ffffff;
+      --surface-soft: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #0f172a;
       --accent: #059669;
       --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
       --radius: 16px;
     }
 
@@ -25,22 +31,27 @@
       font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    .wrap {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
-    }
-
-    /* Header */
+    /* Top Nav */
     header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
@@ -57,47 +68,66 @@
       font-size: 13px;
       display: grid;
       place-items: center;
-      letter-spacing: -0.5px;
     }
     .brand-name {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.3px;
+      line-height: 1.1;
     }
-    .brand-sub {
-      font-size: 12px;
+    .brand-tag {
+      font-size: 11px;
       color: var(--muted);
     }
-
-    /* Segmented Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      gap: 4px;
+    .mode-switch {
+      display: flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
     }
-    .tab {
+    .mode-btn {
       border: none;
       background: transparent;
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       color: var(--muted);
-      padding: 8px 10px;
-      border-radius: 9px;
+      padding: 6px 12px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: 0.15s ease;
     }
-    .tab.active {
+    .mode-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
 
-    /* Card Box */
+    /* Main Container */
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Panel */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -105,204 +135,297 @@
       padding: 20px;
       margin-bottom: 16px;
     }
-
-    /* Form Controls */
-    .field { margin-bottom: 14px; }
-    .field:last-child { margin-bottom: 0; }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    input[type="number"], select {
-      width: 100%;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-    input[type="number"]:focus, select:focus {
-      border-color: var(--primary);
-      background: #fff;
-    }
-
-    /* Winner Banner */
-    .winner {
-      background: var(--primary);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-    }
-    .winner-label {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 2px;
-    }
-    .winner-name {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-    }
-    .winner-note {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 4px;
-    }
-    .winner-val {
-      text-align: right;
-      white-space: nowrap;
-    }
-    .winner-num {
-      font-size: 22px;
-      font-weight: 700;
-      color: #34d399;
-    }
-    .winner-sub {
-      font-size: 12px;
-      color: #cbd5e1;
-    }
-
-    /* List Items */
-    .list {
-      display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       gap: 8px;
     }
-    .row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .row-left { min-width: 0; }
-    .row-title {
-      font-size: 15px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .rank {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      width: 22px;
-    }
-    .row-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-left: 30px;
-      margin-top: 2px;
-    }
-    .tag-warn {
-      display: inline-block;
-      font-size: 11px;
-      color: #b45309;
-      background: #fef3c7;
-      padding: 1px 7px;
-      border-radius: 6px;
-      margin-left: 30px;
-      margin-top: 4px;
-    }
-    .row-right {
-      text-align: right;
-      white-space: nowrap;
-    }
-    .row-num {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .row-pct {
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 500;
-    }
 
-    /* Planner Categories */
+    /* Category Pills (Smart Mile AI flow) */
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
     }
     .chip {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-soft);
       color: var(--text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
       cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover {
+      border-color: var(--primary);
     }
     .chip.on {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
+      font-weight: 600;
     }
-    .planner-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .p-row {
-      display: grid;
-      grid-template-columns: 1fr 130px 28px;
-      gap: 8px;
-      align-items: center;
-      font-size: 14px;
-    }
-    .p-row input {
-      padding: 8px 10px;
-      font-size: 14px;
-      text-align: right;
-    }
-    .p-del {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .p-del:hover { color: #dc2626; }
 
-    /* Goal Toggle */
-    .goal-bar {
+    /* Amount Input Rows */
+    .amount-list {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .amt-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .amt-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-    .goal-bar span {
       font-size: 13px;
       font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .amt-del {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .amt-del:hover { color: #dc2626; }
+    .amt-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 10px;
+    }
+    .amt-input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 7px 4px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .amt-input-wrap span {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Filter checkboxes */
+    .filters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .inline-setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .inline-setting input[type="number"] {
+      width: 84px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .cta-btn:hover { opacity: 0.92; }
+
+    /* Summary Bar */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sum-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .sum-box small {
+      display: block;
+      font-size: 12px;
       color: var(--muted);
     }
-    .goal-btns {
+    .sum-box strong {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    /* Results */
+    .res-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .res-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .res-card.top {
+      border: 2px solid var(--accent);
+      background: linear-gradient(to right, var(--accent-soft) 0%, #fff 40%);
+    }
+    .res-left { min-width: 0; }
+    .res-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rank {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+    .top .rank {
+      background: var(--accent);
+      color: #fff;
+    }
+    .card-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .bank-pill {
+      font-size: 11px;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+    .res-detail {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .warn {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+    .res-right {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .res-main {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .res-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Quick form */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .goal-pills {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
-    .g-btn {
+    .g-pill {
       border: 1px solid var(--border);
       background: var(--surface);
       font-family: inherit;
@@ -313,471 +436,427 @@
       border-radius: 8px;
       cursor: pointer;
     }
-    .g-btn.active {
-      background: var(--accent-soft);
-      border-color: #a7f3d0;
-      color: var(--accent);
+    .g-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
-
-    /* Settings & Guide */
-    .toggle-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .t-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .t-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
-    }
-    .card-checks {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .c-check {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      cursor: pointer;
-    }
-    .c-check input { accent-color: var(--primary); }
-
     .hidden { display: none !important; }
-    .btn-link {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0;
-    }
 
-    @media (max-width: 480px) {
-      .card-checks { grid-template-columns: 1fr; }
-      .winner { flex-direction: column; align-items: flex-start; }
-      .winner-val { text-align: left; }
+    @media (max-width: 600px) {
+      .summary { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .res-card { flex-direction: column; align-items: flex-start; }
+      .res-right { text-align: left; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="logo">RC</div>
-        <div>
-          <div class="brand-name">RoodCard</div>
-          <div class="brand-sub">ปี 2570 • 10 บัตร</div>
-        </div>
-      </div>
-      <div class="brand-sub" id="cardCountBadge">ใช้งาน 10/10 ใบ</div>
-    </header>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="quick">เช็กก่อนรูด</button>
-      <button class="tab" data-tab="planner">วางแผนรายปี</button>
-      <button class="tab" data-tab="settings">ตั้งค่า</button>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">RC</div>
+      <div>
+        <div class="brand-name">RoodCard</div>
+        <div class="brand-tag">อัปเดตเงื่อนไขปี 2570 • 10 บัตร</div>
+      </div>
+    </div>
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="finder">หาบัตรที่ให้ไมล์</button>
+      <button class="mode-btn" data-mode="quick">เช็กก่อนรูด</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- MODE 1: SMART MILE AI STYLE -->
+  <section id="mode-finder">
+    <div class="hero">
+      <h1>หาบัตรที่ให้ไมล์</h1>
+      <p>เลือกหมวดที่ใช้จ่ายประจำ ใส่ยอดต่อเดือน แล้วดูว่าบัตรแต่ละใบสะสมแต้มได้เท่าไรใน 1 ปี และแลกเป็นไมล์ได้กี่ไมล์</p>
     </div>
 
-    <!-- TAB 1: QUICK CHECK -->
-    <section id="tab-quick">
-      <div class="panel">
+    <div class="panel">
+      <div class="section-title">
+        <span>หมวดใช้จ่ายที่ใช้ประจำทุกเดือน</span>
+        <button class="link-btn" id="resetBtn">รีเซ็ตยอดตัวอย่าง</button>
+      </div>
+      <div class="chips" id="catChips"></div>
+      <div class="amount-list" id="amtList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="section-title"><span>เงื่อนไขบัตร</span></div>
+      <div class="filters">
+        <label class="check-row">
+          <input type="checkbox" id="fNoFeeOnly" />
+          <span>ซ่อนบัตรที่มีค่าธรรมเนียมรายปีแบบยกเว้นไม่ได้</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="fTtbSup" />
+          <span>มีสถานะ ttb Superior (เงินฝาก/ลงทุน 1 ล้านบาทขึ้นไป)</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="fTmrw3" checked />
+          <span>UOB TMRW ทำภารกิจรายเดือน (รับคืน 3% ใน 3 หมวดที่เลือก)</span>
+        </label>
+        <div class="inline-setting">
+          <span>มูลค่าไมล์ที่ใช้เทียบความคุ้มค่ากับเงินคืน</span>
+          <div>
+            <input type="number" id="fMileVal" value="0.50" step="0.05" min="0.10" />
+            <span style="color:var(--muted);margin-left:4px;">บาท/ไมล์</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="cta-btn" id="searchBtn">ค้นหาบัตร</button>
+
+    <div id="finderResultsWrap" style="margin-top:24px;">
+      <div class="summary">
+        <div class="sum-box">
+          <small>ยอดใช้จ่ายต่อเดือน</small>
+          <strong id="sumMonth">0 ฿</strong>
+        </div>
+        <div class="sum-box">
+          <small>ยอดใช้จ่ายรวม 1 ปี</small>
+          <strong id="sumYear">0 ฿</strong>
+        </div>
+        <div class="sum-box">
+          <small>อันดับ 1 คุ้มสุด</small>
+          <strong id="sumBest" style="color:var(--accent);">-</strong>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-bottom:10px;">
+        <span>อันดับบัตรใน 1 ปี (12 เดือน)</span>
+        <div class="goal-pills" id="finderGoals">
+          <button class="g-pill active" data-g="net">คุ้มสุดรวม</button>
+          <button class="g-pill" data-g="miles">เน้นไมล์</button>
+          <button class="g-pill" data-g="cash">เน้นเงินคืน</button>
+        </div>
+      </div>
+      <div class="res-list" id="finderResList"></div>
+    </div>
+  </section>
+
+  <!-- MODE 2: QUICK CHECK -->
+  <section id="mode-quick" class="hidden">
+    <div class="hero">
+      <h1>เช็กก่อนรูด</h1>
+      <p>กรอกยอดเงินและหมวดที่จะรูดครั้งนี้ เพื่อหยิบบัตรที่คุ้มที่สุดในพอร์ตทันที</p>
+    </div>
+
+    <div class="panel">
+      <div class="quick-grid">
         <div class="field">
-          <label for="quickAmount">ยอดที่จะรูด (บาท)</label>
-          <input type="number" id="quickAmount" value="5000" min="0" step="100" />
+          <label for="qAmt">ยอดที่จะรูด (บาท)</label>
+          <input type="number" id="qAmt" value="5000" min="0" step="100" />
         </div>
         <div class="field">
-          <label for="quickCat">หมวดหมู่</label>
-          <select id="quickCat"></select>
+          <label for="qCat">หมวดหมู่</label>
+          <select id="qCat"></select>
         </div>
       </div>
+    </div>
 
-      <div class="goal-bar">
-        <span>อันดับบัตรที่คุ้มสุด</span>
-        <div class="goal-btns" id="quickGoals">
-          <button class="g-btn active" data-g="net">คุ้มสุดรวม</button>
-          <button class="g-btn" data-g="miles">ไมล์</button>
-          <button class="g-btn" data-g="cash">เงินคืน</button>
-        </div>
+    <div class="section-title" style="margin-bottom:10px;">
+      <span>ผลลัพธ์สำหรับรายการนี้</span>
+      <div class="goal-pills" id="quickGoals">
+        <button class="g-pill active" data-g="net">คุ้มสุดรวม</button>
+        <button class="g-pill" data-g="miles">เน้นไมล์</button>
+        <button class="g-pill" data-g="cash">เน้นเงินคืน</button>
       </div>
+    </div>
+    <div class="res-list" id="quickResList"></div>
+  </section>
+</div>
 
-      <div id="quickWinner"></div>
-      <div class="list" id="quickList"></div>
-    </section>
+<script>
+  const CATS = [
+    { id: 'fuel', name: 'น้ำมัน', def: 0 },
+    { id: 'utility', name: 'สาธารณูปโภค', def: 0 },
+    { id: 'super', name: 'ไฮเปอร์มาร์เก็ต / ซูเปอร์ฯ', def: 4000 },
+    { id: 'dept', name: 'ห้างสรรพสินค้า', def: 5000 },
+    { id: 'dining', name: 'ร้านอาหาร', def: 6000 },
+    { id: 'hotel_air', name: 'โรงแรม & สายการบินจองตรง', def: 0 },
+    { id: 'agoda', name: 'Agoda (จ่ายล่วงหน้า)', def: 0 },
+    { id: 'dutyfree', name: 'Duty Free', def: 0 },
+    { id: 'online_th', name: 'ออนไลน์ไทย', def: 4000 },
+    { id: 'online_fx', name: 'ออนไลน์ตปท. (FX)', def: 0 },
+    { id: 'ewallet', name: 'ใช้ผ่าน e-wallet / Makro', def: 0 },
+    { id: 'japan', name: 'ใช้ที่ญี่ปุ่น (JPY)', def: 0 },
+    { id: 'fx_asean', name: 'ตปท. SGD/IDR/MYR/VND', def: 0 },
+    { id: 'fx_other', name: 'ใช้ต่างประเทศ (FX)', def: 0 },
+    { id: 'eea_cn', name: 'EEA และ จีน', def: 0 },
+    { id: 'mrt_amazon', name: 'MRT & Café Amazon', def: 2000 },
+    { id: 'seven', name: '7-Eleven', def: 1500 },
+    { id: 'general', name: 'ค่าใช้จ่ายทั่วไปอื่นๆ', def: 10000 }
+  ];
 
-    <!-- TAB 2: ANNUAL PLANNER -->
-    <section id="tab-planner" class="hidden">
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <label style="margin:0;">เลือกหมวดที่ใช้ประจำ</label>
-          <button class="btn-link" id="resetPlanBtn">รีเซ็ต</button>
-        </div>
-        <div class="chips" id="planChips"></div>
-        <div class="planner-rows" id="planRows"></div>
-        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;justify-content:space-between;font-size:14px;">
-          <span style="color:var(--muted);">รวมทั้งปี (12 เดือน)</span>
-          <strong id="planTotalText">0 บาท</strong>
-        </div>
-      </div>
+  const CARDS = [
+    { id: 'uob_privi', name: 'UOB PRIVI Miles', bank: 'UOB', fx: 0.025, prog: 'ROP / Asia Miles', strictFee: false },
+    { id: 'uob_premier', name: 'UOB Premier', bank: 'UOB', fx: 0.025, prog: 'ROP / Asia Miles', strictFee: false },
+    { id: 'uob_one', name: 'UOB ONE', bank: 'UOB', fx: 0.025, prog: 'Cashback', strictFee: false },
+    { id: 'uob_tmrw', name: 'UOB TMRW', bank: 'UOB', fx: 0.025, prog: 'Cashback', strictFee: false },
+    { id: 'ktc_jcb_ult', name: 'KTC JCB ULTIMATE', bank: 'KTC', fx: 0.02, prog: 'ROP / JAL', strictFee: false },
+    { id: 'ktc_world', name: 'KTC WORLD REWARDS MC', bank: 'KTC', fx: 0.02, prog: 'ROP / Asia Miles', strictFee: false },
+    { id: 'ktc_up', name: 'KTC UNIONPAY DIAMOND', bank: 'KTC', fx: 0.02, prog: 'ROP / Asia Miles', strictFee: false },
+    { id: 'ks_sig', name: 'Krungsri Visa Signature', bank: 'Krungsri', fx: 0.025, prog: 'ROP / AirAsia', strictFee: false },
+    { id: 'ks_jcb_ult', name: 'Krungsri JCB Ultimate', bank: 'Krungsri', fx: 0.025, prog: 'JAL / ROP', strictFee: false },
+    { id: 'ttb_abs', name: 'ttb absolute', bank: 'ttb', fx: 0.01, prog: 'ROP / Asia Miles', strictFee: false }
+  ];
 
-      <div class="goal-bar">
-        <span>สรุปผลตอบแทนต่อปี</span>
-        <div class="goal-btns" id="planGoals">
-          <button class="g-btn active" data-g="net">คุ้มสุดรวม</button>
-          <button class="g-btn" data-g="miles">ไมล์</button>
-          <button class="g-btn" data-g="cash">เงินคืน</button>
-        </div>
-      </div>
+  let selectedCats = ['general', 'dining', 'dept', 'online_th', 'super', 'mrt_amazon', 'seven'];
+  let monthlyVals = {};
+  CATS.forEach(c => monthlyVals[c.id] = c.def);
+  let fGoal = 'net', qGoal = 'net';
 
-      <div id="planWinner"></div>
-      <div class="list" id="planList"></div>
-    </section>
+  const isFX = id => ['online_fx', 'japan', 'fx_asean', 'fx_other', 'eea_cn'].includes(id);
+  const fmt = (n, d = 0) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
 
-    <!-- TAB 3: SETTINGS -->
-    <section id="tab-settings" class="hidden">
-      <div class="panel">
-        <div class="field">
-          <label for="mileVal">มูลค่าไมล์ (บาท / ไมล์)</label>
-          <input type="number" id="mileVal" value="0.50" step="0.05" min="0.10" />
-        </div>
-        <div class="toggle-list" style="margin-top:16px;">
-          <label class="t-item">
-            <span>ttb Superior (AUM 1M+)</span>
-            <input type="checkbox" id="ttbSup" />
-          </label>
-          <label class="t-item">
-            <span>UOB TMRW ทำภารกิจ 3%</span>
-            <input type="checkbox" id="tmrw3" checked />
-          </label>
-        </div>
-      </div>
+  function getOpts() {
+    return {
+      noFeeOnly: document.getElementById('fNoFeeOnly').checked,
+      ttbSup: document.getElementById('fTtbSup').checked,
+      tmrw3: document.getElementById('fTmrw3').checked,
+      mileVal: parseFloat(document.getElementById('fMileVal').value) || 0.50
+    };
+  }
 
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <label style="margin:0;">บัตรที่ถืออยู่</label>
-          <button class="btn-link" id="selectAllBtn">เลือกทั้งหมด</button>
-        </div>
-        <div class="card-checks" id="cardChecks"></div>
-      </div>
-    </section>
-  </div>
+  function calcItem(cardId, catId, amt, isMonthly, opts) {
+    if (amt <= 0) return { miles: 0, cash: 0, fx: 0, warn: '' };
+    const card = CARDS.find(c => c.id === cardId);
+    const fx = isFX(catId) ? amt * card.fx : 0;
+    let miles = 0, cash = 0, warn = '';
 
-  <script>
-    const CATS = [
-      { id: 'general', name: 'ทั่วไปอื่นๆ', def: 10000 },
-      { id: 'dining', name: 'ร้านอาหาร', def: 6000 },
-      { id: 'japan', name: 'ญี่ปุ่น (JPY)', def: 0 },
-      { id: 'agoda', name: 'Agoda จ่ายล่วงหน้า', def: 0 },
-      { id: 'hotel_air', name: 'โรงแรม & สายการบิน', def: 0 },
-      { id: 'dept', name: 'ห้างสรรพสินค้า', def: 5000 },
-      { id: 'dutyfree', name: 'Duty Free', def: 0 },
-      { id: 'online_th', name: 'ออนไลน์ไทย', def: 4000 },
-      { id: 'jshop', name: 'แบรนด์ญี่ปุ่นในไทย', def: 0 },
-      { id: 'super', name: 'ซูเปอร์มาร์เก็ต', def: 4000 },
-      { id: 'fx_asean', name: 'ตปท. SGD/IDR/MYR/VND', def: 0 },
-      { id: 'fx_other', name: 'ต่างประเทศ (FX อื่นๆ)', def: 0 },
-      { id: 'eea_cn', name: 'EEA / UK / จีน / NZ', def: 0 },
-      { id: 'mrt_amazon', name: 'MRT & Café Amazon', def: 2000 },
-      { id: 'seven', name: '7-Eleven', def: 1500 },
-      { id: 'grab', name: 'Grab / Watsons', def: 2000 },
-      { id: 'makro_ewallet', name: 'Makro / e-Wallet / ราชการ', def: 0 }
-    ];
-
-    const CARDS = [
-      { id: 'uob_privi', name: 'UOB PRIVI Miles', fx: 0.025, prog: 'ROP / Asia Miles' },
-      { id: 'uob_premier', name: 'UOB Premier', fx: 0.025, prog: 'ROP / Asia Miles' },
-      { id: 'uob_one', name: 'UOB ONE', fx: 0.025, prog: 'Cashback' },
-      { id: 'uob_tmrw', name: 'UOB TMRW', fx: 0.025, prog: 'Cashback' },
-      { id: 'ktc_jcb_ult', name: 'KTC JCB ULTIMATE', fx: 0.02, prog: 'ROP / JAL' },
-      { id: 'ktc_world', name: 'KTC WORLD REWARDS MC', fx: 0.02, prog: 'ROP / Asia Miles' },
-      { id: 'ktc_up', name: 'KTC UNIONPAY DIAMOND', fx: 0.02, prog: 'ROP / Asia Miles' },
-      { id: 'ks_sig', name: 'Krungsri Visa Signature', fx: 0.025, prog: 'ROP / AirAsia' },
-      { id: 'ks_jcb_ult', name: 'Krungsri JCB Ultimate', fx: 0.025, prog: 'JAL / ROP' },
-      { id: 'ttb_abs', name: 'ttb absolute', fx: 0.01, prog: 'ROP / Asia Miles' }
-    ];
-
-    let activeCards = new Set(CARDS.map(c => c.id));
-    let planCats = ['general', 'dining', 'dept', 'online_th', 'super', 'mrt_amazon', 'seven', 'grab'];
-    let planVals = {};
-    CATS.forEach(c => planVals[c.id] = c.def);
-    let qGoal = 'net', pGoal = 'net';
-
-    const isFX = id => ['japan', 'fx_asean', 'fx_other', 'eea_cn'].includes(id);
-    const fmt = (n, d = 0) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
-
-    function calc(cardId, catId, amt, isPlan, opts) {
-      if (amt <= 0) return { miles: 0, cash: 0, fx: 0, warn: '' };
-      const card = CARDS.find(c => c.id === cardId);
-      const fx = isFX(catId) ? amt * card.fx : 0;
-      let miles = 0, cash = 0, warn = '';
-
-      if (cardId === 'uob_privi') {
-        if (['mrt_amazon', 'seven', 'makro_ewallet'].includes(catId)) warn = 'ปี 2570 ยกเว้นคะแนน';
-        else if (catId === 'agoda') {
-          const b = Math.min(amt, 30000), r = Math.max(0, amt - b);
-          miles = (b / 5 + r / 15) * (1000 / 2700);
-          if (amt > 30000) warn = 'เกินเพดาน 30,000฿/เดือน';
-        } else if (catId === 'fx_asean') {
-          const b = Math.min(amt, 36000), r = Math.max(0, amt - b);
-          miles = (b / 12 + r / 15) * (1000 / 2700);
-        } else miles = (amt / 15) * (1000 / 2700);
-      } else if (cardId === 'uob_premier') {
-        if (['mrt_amazon', 'seven', 'makro_ewallet'].includes(catId)) warn = 'ปี 2570 ยกเว้นคะแนน';
-        else if (catId === 'super' && amt >= 800) {
-          cash = amt * 0.05;
-          miles = (amt / 25 * 2) * (1000 / 2700);
-        } else if (catId === 'dept' || catId === 'dutyfree') miles = (amt / 25 * 4) * (1000 / 2700);
-        else miles = (amt / 25 * 2) * (1000 / 2700);
-      } else if (cardId === 'uob_one') {
-        if (catId === 'makro_ewallet') warn = 'ยกเว้นเงินคืน';
-        else if (catId === 'mrt_amazon') cash = Math.min(amt * 0.03, 500);
-        else if (catId === 'seven' || catId === 'grab') cash = Math.min(amt * 0.02, 500);
-        else cash = Math.min(amt * 0.01, 2000);
-      } else if (cardId === 'uob_tmrw') {
-        if (['mrt_amazon', 'seven', 'makro_ewallet'].includes(catId)) warn = 'ปี 2570 ยกเว้นเงินคืน';
-        else if (opts.tmrw3 && ['dining', 'dept', 'super', 'hotel_air', 'agoda'].includes(catId)) {
-          cash = Math.min(amt * 0.03, 300);
-        } else cash = Math.min(amt * 0.01, 2000);
-      } else if (cardId === 'ktc_jcb_ult') {
-        miles = (amt / 25 * (isFX(catId) ? 2 : 1)) / 2;
-      } else if (cardId === 'ktc_world') {
-        const m = (isFX(catId) && !['eea_cn', 'japan'].includes(catId)) ? 2 : 1;
-        miles = (amt / 25 * m) / 2;
-        if (catId === 'eea_cn') warn = 'ยกเว้น 2X';
-        if (catId === 'japan') warn = 'บาง MCC ยกเว้น 2X';
-      } else if (cardId === 'ktc_up') {
-        const m = (isFX(catId) && catId !== 'eea_cn') ? 2 : 1;
-        miles = (amt / 25 * m) / 2;
-        if (catId === 'eea_cn') warn = 'ยกเว้น 2X';
-      } else if (cardId === 'ks_sig') {
-        if (catId === 'makro_ewallet') warn = 'ยกเว้นพอยต์';
-        else if (catId === 'dept') {
-          if (isPlan || amt >= 5000) {
-            const b = Math.min(amt, 50000), r = Math.max(0, amt - b);
-            miles = ((b / 25 * 5) + (r / 25)) / 2;
-          } else {
-            miles = (amt / 25) / 2;
-            warn = 'ไม่ถึง 5,000฿/สลิป';
-          }
-        } else if (catId === 'hotel_air') {
-          if (isPlan || amt >= 10000) {
-            const b = Math.min(amt, 50000), r = Math.max(0, amt - b);
-            miles = ((b / 25 * 5) + (r / 25)) / 2;
-          } else {
-            miles = (amt / 25) / 2;
-            warn = 'ไม่ถึง 10,000฿/สลิป';
-          }
-        } else miles = (amt / 25) / 2;
-      } else if (cardId === 'ks_jcb_ult') {
-        if (catId === 'makro_ewallet') warn = 'ยกเว้นพอยต์';
-        else if (catId === 'japan') {
+    if (cardId === 'uob_privi') {
+      if (['fuel', 'utility', 'ewallet', 'mrt_amazon', 'seven'].includes(catId)) warn = 'ปี 2570 ยกเว้นคะแนน';
+      else if (catId === 'agoda') {
+        const b = Math.min(amt, 30000), r = Math.max(0, amt - b);
+        miles = (b / 5 + r / 15) * (1000 / 2700);
+        if (amt > 30000) warn = 'Agoda เกินเพดาน 30,000฿/เดือน';
+      } else if (catId === 'fx_asean') {
+        const b = Math.min(amt, 36000), r = Math.max(0, amt - b);
+        miles = (b / 12 + r / 15) * (1000 / 2700);
+      } else {
+        miles = (amt / 15) * (1000 / 2700);
+      }
+    } else if (cardId === 'uob_premier') {
+      if (['fuel', 'utility', 'ewallet', 'mrt_amazon', 'seven'].includes(catId)) warn = 'ปี 2570 ยกเว้นคะแนน';
+      else if (catId === 'super' && amt >= 800) {
+        cash = amt * 0.05;
+        miles = (amt / 25 * 2) * (1000 / 2700);
+      } else if (catId === 'dept' || catId === 'dutyfree') miles = (amt / 25 * 4) * (1000 / 2700);
+      else miles = (amt / 25 * 2) * (1000 / 2700);
+    } else if (cardId === 'uob_one') {
+      if (['fuel', 'utility', 'ewallet'].includes(catId)) warn = 'ยกเว้นเงินคืน';
+      else if (catId === 'mrt_amazon') cash = Math.min(amt * 0.03, 500);
+      else if (catId === 'seven') cash = Math.min(amt * 0.02, 500);
+      else cash = Math.min(amt * 0.01, 2000);
+    } else if (cardId === 'uob_tmrw') {
+      if (['fuel', 'utility', 'ewallet', 'mrt_amazon', 'seven'].includes(catId)) warn = 'ปี 2570 ยกเว้นเงินคืน';
+      else if (opts.tmrw3 && ['dining', 'dept', 'super', 'hotel_air', 'agoda'].includes(catId)) cash = Math.min(amt * 0.03, 300);
+      else cash = Math.min(amt * 0.01, 2000);
+    } else if (cardId === 'ktc_jcb_ult') {
+      miles = (amt / 25 * (isFX(catId) ? 2 : 1)) / 2;
+    } else if (cardId === 'ktc_world') {
+      const m = (isFX(catId) && !['eea_cn', 'japan'].includes(catId)) ? 2 : 1;
+      miles = (amt / 25 * m) / 2;
+      if (catId === 'eea_cn') warn = 'ยกเว้น 2X (EEA/จีน)';
+      if (catId === 'japan') warn = 'บาง MCC ยกเว้น 2X';
+    } else if (cardId === 'ktc_up') {
+      const m = (isFX(catId) && catId !== 'eea_cn') ? 2 : 1;
+      miles = (amt / 25 * m) / 2;
+      if (catId === 'eea_cn') warn = 'ยกเว้น 2X (EEA/จีน)';
+    } else if (cardId === 'ks_sig') {
+      if (catId === 'ewallet') warn = 'ยกเว้นพอยต์';
+      else if (catId === 'dept') {
+        if (isMonthly || amt >= 5000) {
           const b = Math.min(amt, 50000), r = Math.max(0, amt - b);
           miles = ((b / 25 * 5) + (r / 25)) / 2;
-        } else if (catId === 'dining' || catId === 'jshop') {
-          const b = Math.min(amt, 10000), r = Math.max(0, amt - b);
+        } else {
+          miles = (amt / 25) / 2; warn = 'ไม่ถึง 5,000฿/สลิป';
+        }
+      } else if (catId === 'hotel_air') {
+        if (isMonthly || amt >= 10000) {
+          const b = Math.min(amt, 50000), r = Math.max(0, amt - b);
           miles = ((b / 25 * 5) + (r / 25)) / 2;
-        } else miles = (amt / 25) / 2;
-      } else if (cardId === 'ttb_abs') {
-        if (catId === 'makro_ewallet') warn = 'ยกเว้นคะแนน';
-        else if (catId === 'online_th') miles = (amt / 20 * 2) / 1.5;
-        else if (opts.ttbSup && ['dining', 'hotel_air', 'agoda', 'fx_other', 'fx_asean', 'japan'].includes(catId)) {
-          miles = (amt / 20 * 2) / 1.5;
-        } else miles = (amt / 20) / 1.5;
-      }
-
-      return { miles, cash, fx, warn };
+        } else {
+          miles = (amt / 25) / 2; warn = 'ไม่ถึง 10,000฿/สลิป';
+        }
+      } else miles = (amt / 25) / 2;
+    } else if (cardId === 'ks_jcb_ult') {
+      if (catId === 'ewallet') warn = 'ยกเว้นพอยต์';
+      else if (catId === 'japan') {
+        const b = Math.min(amt, 50000), r = Math.max(0, amt - b);
+        miles = ((b / 25 * 5) + (r / 25)) / 2;
+      } else if (catId === 'dining') {
+        const b = Math.min(amt, 10000), r = Math.max(0, amt - b);
+        miles = ((b / 25 * 5) + (r / 25)) / 2;
+      } else miles = (amt / 25) / 2;
+    } else if (cardId === 'ttb_abs') {
+      if (catId === 'ewallet') warn = 'ยกเว้นคะแนน';
+      else if (catId === 'online_th' || catId === 'online_fx') miles = (amt / 20 * 2) / 1.5;
+      else if (opts.ttbSup && ['dining', 'hotel_air', 'agoda', 'japan', 'fx_asean', 'fx_other', 'eea_cn'].includes(catId)) {
+        miles = (amt / 20 * 2) / 1.5;
+      } else miles = (amt / 20) / 1.5;
     }
 
-    function getOpts() {
-      return {
-        mileVal: parseFloat(document.getElementById('mileVal').value) || 0.50,
-        ttbSup: document.getElementById('ttbSup').checked,
-        tmrw3: document.getElementById('tmrw3').checked
-      };
-    }
+    return { miles, cash, fx, warn };
+  }
 
-    function formatValue(r, goal, mv) {
-      if (goal === 'miles') return { main: `${fmt(r.miles)} ไมล์`, sub: `≈ ${fmt(r.miles * mv)} ฿` };
-      if (goal === 'cash') return { main: `${fmt(r.cash)} ฿`, sub: r.miles > 0 ? `+ ${fmt(r.miles)} ไมล์` : 'เงินคืน' };
-      const parts = [];
-      if (r.miles > 0) parts.push(`${fmt(r.miles)} ไมล์`);
-      if (r.cash > 0) parts.push(`คืน ${fmt(r.cash)} ฿`);
-      if (r.fx > 0) parts.push(`FX -${fmt(r.fx)} ฿`);
-      return { main: `${fmt(r.net)} ฿`, sub: parts.join(' • ') || 'ไม่ได้รับคะแนน' };
-    }
+  function renderChips() {
+    const el = document.getElementById('catChips');
+    el.innerHTML = CATS.map(c =>
+      `<button class="chip ${selectedCats.includes(c.id) ? 'on' : ''}" data-c="${c.id}">${c.name}</button>`
+    ).join('');
+    el.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+      const id = b.dataset.c;
+      if (selectedCats.includes(id)) selectedCats = selectedCats.filter(x => x !== id);
+      else { selectedCats.push(id); if (!monthlyVals[id]) monthlyVals[id] = 3000; }
+      renderChips();
+      renderAmtList();
+      runFinder();
+    });
+  }
 
-    function renderResults(winId, listId, items, goal, mv) {
-      items.sort((a, b) => {
-        if (goal === 'miles') return b.miles - a.miles || b.net - a.net;
-        if (goal === 'cash') return b.cash - a.cash || b.net - a.net;
-        return b.net - a.net;
-      });
-      const winEl = document.getElementById(winId);
-      const listEl = document.getElementById(listId);
-      if (!items.length) {
-        winEl.innerHTML = '';
-        listEl.innerHTML = '<div class="panel" style="text-align:center;color:#64748b;">กรุณาเลือกบัตรในแท็บตั้งค่า</div>';
-        return;
-      }
-      const top = items[0];
-      const topV = formatValue(top, goal, mv);
-      const pct = top.spend > 0 ? (top.net / top.spend * 100) : 0;
-
-      winEl.innerHTML = `
-        <div class="winner">
-          <div>
-            <div class="winner-label">แนะนำใบนี้ (คุ้มสุด)</div>
-            <div class="winner-name">${top.card.name}</div>
-            <div class="winner-note">${top.card.prog}${top.warn ? ' • ' + top.warn : ''}</div>
+  function renderAmtList() {
+    const el = document.getElementById('amtList');
+    el.innerHTML = selectedCats.map(id => {
+      const c = CATS.find(x => x.id === id);
+      return `
+        <div class="amt-card">
+          <div class="amt-head">
+            <span>${c.name}</span>
+            <button class="amt-del" data-d="${id}">×</button>
           </div>
-          <div class="winner-val">
-            <div class="winner-num">${topV.main}</div>
-            <div class="winner-sub">${topV.sub} (${fmt(pct, 2)}%)</div>
+          <div class="amt-input-wrap">
+            <input type="number" min="0" step="500" value="${monthlyVals[id] || 0}" data-i="${id}" />
+            <span>฿/เดือน</span>
           </div>
         </div>
       `;
+    }).join('');
+    el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+      selectedCats = selectedCats.filter(x => x !== b.dataset.d);
+      renderChips(); renderAmtList(); runFinder();
+    });
+    el.querySelectorAll('[data-i]').forEach(inp => inp.oninput = () => {
+      monthlyVals[inp.dataset.i] = parseFloat(inp.value) || 0;
+      runFinder();
+    });
+  }
 
-      listEl.innerHTML = items.slice(1).map((r, i) => {
-        const v = formatValue(r, goal, mv);
-        const p = r.spend > 0 ? (r.net / r.spend * 100) : 0;
-        return `
-          <div class="row">
-            <div class="row-left">
-              <div class="row-title"><span class="rank">${i + 2}</span><span>${r.card.name}</span></div>
-              <div class="row-sub">${v.sub}</div>
-              ${r.warn ? `<span class="tag-warn">${r.warn}</span>` : ''}
+  function renderList(elId, items, goal, mv) {
+    items.sort((a, b) => {
+      if (goal === 'miles') return b.miles - a.miles || b.net - a.net;
+      if (goal === 'cash') return b.cash - a.cash || b.net - a.net;
+      return b.net - a.net;
+    });
+    document.getElementById(elId).innerHTML = items.map((r, i) => {
+      const parts = [];
+      if (r.miles > 0) parts.push(`${fmt(r.miles)} ไมล์`);
+      if (r.cash > 0) parts.push(`เงินคืน ${fmt(r.cash)} ฿`);
+      if (r.fx > 0) parts.push(`หัก FX -${fmt(r.fx)} ฿`);
+      const detail = parts.join(' • ') || 'ไม่ได้รับคะแนน/เงินคืน';
+      const pct = r.spend > 0 ? (r.net / r.spend * 100) : 0;
+
+      let mainText = `${fmt(r.net)} ฿`;
+      let subText = `สุทธิ ${fmt(pct, 2)}%`;
+      if (goal === 'miles') { mainText = `${fmt(r.miles)} ไมล์`; subText = `≈ ${fmt(r.miles * mv)} ฿`; }
+      if (goal === 'cash') { mainText = `${fmt(r.cash)} ฿`; subText = r.miles > 0 ? `+ ${fmt(r.miles)} ไมล์` : 'เครดิตเงินคืน'; }
+
+      return `
+        <div class="res-card ${i === 0 ? 'top' : ''}">
+          <div class="res-left">
+            <div class="res-title">
+              <span class="rank">#${i + 1}</span>
+              <span class="card-name">${r.card.name}</span>
+              <span class="bank-pill">${r.card.bank}</span>
             </div>
-            <div class="row-right">
-              <div class="row-num">${v.main}</div>
-              <div class="row-pct">${fmt(p, 2)}%</div>
-            </div>
+            <div class="res-detail">${r.card.prog} — ${detail}</div>
+            ${r.warn ? `<span class="warn">${r.warn}</span>` : ''}
           </div>
-        `;
-      }).join('');
-    }
-
-    function updateQuick() {
-      const opts = getOpts();
-      const amt = parseFloat(document.getElementById('quickAmount').value) || 0;
-      const cat = document.getElementById('quickCat').value;
-      const items = CARDS.filter(c => activeCards.has(c.id)).map(card => {
-        const res = calc(card.id, cat, amt, false, opts);
-        return { card, ...res, net: res.miles * opts.mileVal + res.cash - res.fx, spend: amt };
-      });
-      renderResults('quickWinner', 'quickList', items, qGoal, opts.mileVal);
-    }
-
-    function updatePlan() {
-      const opts = getOpts();
-      const mTotal = planCats.reduce((s, id) => s + (planVals[id] || 0), 0);
-      const yTotal = mTotal * 12;
-      document.getElementById('planTotalText').textContent = `${fmt(yTotal)} บาท`;
-
-      const items = CARDS.filter(c => activeCards.has(c.id)).map(card => {
-        let mMiles = 0, mCash = 0, mFx = 0;
-        planCats.forEach(id => {
-          const res = calc(card.id, id, planVals[id] || 0, true, opts);
-          mMiles += res.miles; mCash += res.cash; mFx += res.fx;
-        });
-        if (card.id === 'uob_tmrw' && mCash > 2000) mCash = 2000;
-        const miles = mMiles * 12, cash = mCash * 12, fx = mFx * 12;
-        return { card, miles, cash, fx, net: miles * opts.mileVal + cash - fx, spend: yTotal, warn: '' };
-      });
-      renderResults('planWinner', 'planList', items, pGoal, opts.mileVal);
-    }
-
-    function renderPlanUI() {
-      document.getElementById('planChips').innerHTML = CATS.map(c =>
-        `<button class="chip ${planCats.includes(c.id) ? 'on' : ''}" data-c="${c.id}">${c.name}</button>`
-      ).join('');
-      document.querySelectorAll('#planChips .chip').forEach(b => b.onclick = () => {
-        const id = b.dataset.c;
-        if (planCats.includes(id)) planCats = planCats.filter(x => x !== id);
-        else { planCats.push(id); if (!planVals[id]) planVals[id] = 3000; }
-        renderPlanUI(); updatePlan();
-      });
-
-      document.getElementById('planRows').innerHTML = planCats.map(id => {
-        const c = CATS.find(x => x.id === id);
-        return `
-          <div class="p-row">
-            <span>${c.name}</span>
-            <input type="number" min="0" step="500" value="${planVals[id] || 0}" data-p="${id}" />
-            <button class="p-del" data-d="${id}">×</button>
+          <div class="res-right">
+            <div class="res-main">${mainText}</div>
+            <div class="res-sub">${subText}</div>
           </div>
-        `;
-      }).join('');
-      document.querySelectorAll('[data-p]').forEach(inp => inp.oninput = () => {
-        planVals[inp.dataset.p] = parseFloat(inp.value) || 0;
-        updatePlan();
-      });
-      document.querySelectorAll('[data-d]').forEach(btn => btn.onclick = () => {
-        planCats = planCats.filter(x => x !== btn.dataset.d);
-        renderPlanUI(); updatePlan();
-      });
-    }
+        </div>
+      `;
+    }).join('');
+  }
 
-    function renderCardChecks() {
-      document.getElementById('cardCountBadge').textContent = `ใช้งาน ${activeCards.size}/${CARDS.length} ใบ`;
-      document.getElementById('cardChecks').innerHTML = CARDS.map(c => `
-        <label class="c-check">
-          <input type="checkbox" data-id="${c.id}" ${activeCards.has(c.id) ? 'checked' : ''} />
-          <span>${c.name}</span>
-        </label>
-      `).join('');
-      document.querySelectorAll('#cardChecks input').forEach(inp => inp.onchange = () => {
-        if (inp.checked) activeCards.add(inp.dataset.id);
-        else activeCards.delete(inp.dataset.id);
-        document.getElementById('cardCountBadge').textContent = `ใช้งาน ${activeCards.size}/${CARDS.length} ใบ`;
-        updateQuick(); updatePlan();
+  function runFinder() {
+    const opts = getOpts();
+    const mTotal = selectedCats.reduce((s, id) => s + (monthlyVals[id] || 0), 0);
+    const yTotal = mTotal * 12;
+    document.getElementById('sumMonth').textContent = `${fmt(mTotal)} ฿`;
+    document.getElementById('sumYear').textContent = `${fmt(yTotal)} ฿`;
+
+    const pool = CARDS.filter(c => !opts.noFeeOnly || !c.strictFee);
+    const items = pool.map(card => {
+      let mMiles = 0, mCash = 0, mFx = 0;
+      selectedCats.forEach(id => {
+        const res = calcItem(card.id, id, monthlyVals[id] || 0, true, opts);
+        mMiles += res.miles; mCash += res.cash; mFx += res.fx;
       });
-    }
+      if (card.id === 'uob_tmrw' && mCash > 2000) mCash = 2000;
+      const miles = mMiles * 12, cash = mCash * 12, fx = mFx * 12;
+      return { card, miles, cash, fx, net: miles * opts.mileVal + cash - fx, spend: yTotal, warn: '' };
+    });
+    const best = [...items].sort((a, b) => b.net - a.net)[0];
+    document.getElementById('sumBest').textContent = best ? best.card.name : '-';
+    renderList('finderResList', items, fGoal, opts.mileVal);
+  }
 
-    // Init
-    document.getElementById('quickCat').innerHTML = CATS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-    document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-      t.classList.add('active');
-      ['quick', 'planner', 'settings'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== t.dataset.tab));
+  function runQuick() {
+    const opts = getOpts();
+    const amt = parseFloat(document.getElementById('qAmt').value) || 0;
+    const cat = document.getElementById('qCat').value;
+    const items = CARDS.filter(c => !opts.noFeeOnly || !c.strictFee).map(card => {
+      const res = calcItem(card.id, cat, amt, false, opts);
+      return { card, ...res, net: res.miles * opts.mileVal + res.cash - res.fx, spend: amt };
     });
-    document.querySelectorAll('#quickGoals .g-btn').forEach(b => b.onclick = () => {
-      document.querySelectorAll('#quickGoals .g-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); qGoal = b.dataset.g; updateQuick();
-    });
-    document.querySelectorAll('#planGoals .g-btn').forEach(b => b.onclick = () => {
-      document.querySelectorAll('#planGoals .g-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); pGoal = b.dataset.g; updatePlan();
-    });
-    ['quickAmount', 'quickCat'].forEach(id => document.getElementById(id).oninput = updateQuick);
-    ['mileVal', 'ttbSup', 'tmrw3'].forEach(id => document.getElementById(id).oninput = () => { updateQuick(); updatePlan(); });
-    document.getElementById('selectAllBtn').onclick = () => {
-      activeCards = new Set(CARDS.map(c => c.id)); renderCardChecks(); updateQuick(); updatePlan();
-    };
-    document.getElementById('resetPlanBtn').onclick = () => {
-      planCats = ['general', 'dining', 'dept', 'online_th', 'super', 'mrt_amazon', 'seven', 'grab'];
-      CATS.forEach(c => planVals[c.id] = c.def);
-      renderPlanUI(); updatePlan();
-    };
+    renderList('quickResList', items, qGoal, opts.mileVal);
+  }
 
-    renderCardChecks();
-    renderPlanUI();
-    updateQuick();
-    updatePlan();
-  </script>
+  // Wire up
+  document.getElementById('qCat').innerHTML = CATS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  document.querySelectorAll('.mode-btn').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const m = b.dataset.mode;
+    document.getElementById('mode-finder').classList.toggle('hidden', m !== 'finder');
+    document.getElementById('mode-quick').classList.toggle('hidden', m !== 'quick');
+  });
+  document.querySelectorAll('#finderGoals .g-pill').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#finderGoals .g-pill').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); fGoal = b.dataset.g; runFinder();
+  });
+  document.querySelectorAll('#quickGoals .g-pill').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#quickGoals .g-pill').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); qGoal = b.dataset.g; runQuick();
+  });
+  document.getElementById('searchBtn').onclick = () => {
+    runFinder();
+    document.getElementById('finderResultsWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  document.getElementById('resetBtn').onclick = () => {
+    selectedCats = ['general', 'dining', 'dept', 'online_th', 'super', 'mrt_amazon', 'seven'];
+    CATS.forEach(c => monthlyVals[c.id] = c.def);
+    renderChips(); renderAmtList(); runFinder();
+  };
+  ['fNoFeeOnly', 'fTtbSup', 'fTmrw3', 'fMileVal'].forEach(id => {
+    document.getElementById(id).oninput = () => { runFinder(); runQuick(); };
+  });
+  ['qAmt', 'qCat'].forEach(id => document.getElementById(id).oninput = runQuick);
+
+  renderChips();
+  renderAmtList();
+  runFinder();
+  runQuick();
+</script>
 </body>
 </html>
