@@ -1,1232 +1,1307 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RoodCard — รูดให้ถูกใบ คุ้มทุกรายการ • อัปเดตปี 2570</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Prompt & Sarabun -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Sarabun"', 'sans-serif'],
-                        display: ['"Prompt"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #F8FAFC;
-            color: #0F172A;
-            -webkit-font-smoothing: antialiased;
-        }
-        h1, h2, h3, .font-heading {
-            font-family: 'Prompt', sans-serif;
-        }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
-        .card-shadow {
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-        }
-        .winner-shadow {
-            box-shadow: 0 14px 34px -6px rgba(5, 150, 105, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoodCard — รูดให้ถูกใบ คุ้มทุกรายการ (2570 Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #ecfdf5;
+      --accent: #0ea5e9;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+    .logo::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 6px;
+      background: var(--primary);
+      top: 10px;
+    }
+    .logo span {
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 8px;
+      letter-spacing: -0.5px;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-year {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #a7f3d0;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Controls Bar */
+    .settings-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .settings-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .inline-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .inline-input input, .inline-input select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      width: 82px;
+      text-align: right;
+    }
+    .inline-input select {
+      width: auto;
+      text-align: left;
+    }
+
+    /* Category Pills (Smart Mile AI style) */
+    .cat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-pill:hover {
+      border-color: var(--primary);
+      background: #f0fdf4;
+    }
+    .cat-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Spending Inputs Grid */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .spend-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spend-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .spend-box-remove {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+    }
+    .spend-box-remove:hover { color: var(--danger); }
+    .spend-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 10px;
+    }
+    .spend-input-wrap input {
+      border: none;
+      outline: none;
+      width: 100%;
+      padding: 8px 4px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .spend-input-wrap span {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .spend-box-note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .summary-stat {
+      display: flex;
+      flex-direction: column;
+    }
+    .summary-stat small {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .summary-stat strong {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* Quick Filter Tabs */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .goal-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .goal-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Result Cards */
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .result-card.rank-1 {
+      border: 2px solid var(--primary);
+      background: linear-gradient(to right, #ecfdf5 0%, #ffffff 35%);
+    }
+    .result-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .result-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rank-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .rank-1 .rank-badge {
+      background: var(--primary);
+      color: #fff;
+    }
+    .card-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .bank-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .warn-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .warn-tag {
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 1px solid #fde68a;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .danger-tag {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .result-right {
+      text-align: right;
+      min-width: 145px;
+    }
+    .main-metric {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .sub-metric {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .rate-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Quick Check Mode */
+    .quick-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    /* Card Portfolio checkboxes */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .port-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+
+    /* Guide Table */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .guide-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .guide-card ul {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hidden { display: none !important; }
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .btn-sm:hover { background: var(--surface-alt); }
+
+    @media (max-width: 640px) {
+      .quick-form { grid-template-columns: 1fr; }
+      .result-card { grid-template-columns: 1fr; }
+      .result-right { text-align: left; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Logo & Title -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 text-white flex items-center justify-center shadow-sm shrink-0">
-                    <!-- Custom Sleek Card/Swipe SVG Logo -->
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="5" width="20" height="14" rx="3" />
-                        <line x1="2" y1="10" x2="22" y2="10" />
-                        <path d="M15 15h3" stroke="#34D399" stroke-width="2.5" />
-                        <path d="M6 15h4" />
-                    </svg>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-heading font-bold text-slate-900 text-lg leading-none tracking-tight">RoodCard</h1>
-                        <span class="px-2 py-0.5 text-[10px] font-heading font-semibold uppercase tracking-wider rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                            2027 Edition
-                        </span>
-                    </div>
-                    <p class="text-[11px] text-slate-500 mt-0.5 leading-tight">รูดให้ถูกใบ คุ้มทุกรายการ • อัปเดตปี 2570</p>
-                </div>
-            </div>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo"><span>RC</span></div>
+      <div>
+        <div class="brand-title">RoodCard <span class="badge-year">2570 EDITION</span></div>
+        <div class="brand-sub">รูดให้ถูกใบ คุ้มทุกรายการ • วางแผนไมล์และเงินคืนครบ 10 บัตร</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="planner">วางแผนรายปี</button>
+      <button class="tab-btn" data-tab="quick">เช็กก่อนรูด</button>
+      <button class="tab-btn" data-tab="guide">คู่มือบัตร 2570</button>
+    </nav>
+  </div>
+</header>
 
-            <!-- Navigation Tabs -->
-            <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/70 shrink-0">
-                <button id="tab-calc" onclick="switchTab('calc')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all bg-white text-slate-900 shadow-sm flex items-center gap-1.5">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
-                    <span>คำนวณบัตรคุ้มสุด</span>
-                </button>
-                <button id="tab-guide" onclick="switchTab('guide')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
-                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">เงื่อนไขบัตรปี 2570</span>
-                    <span class="sm:hidden">เงื่อนไข</span>
-                </button>
-            </nav>
+<div class="container">
+  <!-- Shared Settings Bar -->
+  <div class="settings-bar">
+    <div class="settings-group">
+      <div class="inline-input">
+        <label for="mileValue">มูลค่าไมล์:</label>
+        <input type="number" id="mileValue" value="0.50" step="0.05" min="0.10" />
+        <span>บาท/ไมล์</span>
+      </div>
+      <label class="toggle-label">
+        <input type="checkbox" id="ttbSuperior" />
+        <span>ttb Superior (AUM 1M+)</span>
+      </label>
+      <label class="toggle-label">
+        <input type="checkbox" id="tmrwMission" checked />
+        <span>UOB TMRW ทำภารกิจ 3%</span>
+      </label>
+      <label class="toggle-label">
+        <input type="checkbox" id="hideFeeCards" />
+        <span>ซ่อนบัตรมีค่าธรรมเนียมยกเว้นไม่ได้</span>
+      </label>
+    </div>
+    <button class="btn-sm" id="togglePortfolioBtn">เลือกบัตรที่คุณถืออยู่ (10/10)</button>
+  </div>
+
+  <!-- Collapsible Portfolio Selector -->
+  <div class="card hidden" id="portfolioCard">
+    <div class="card-title">
+      <span>เลือกบัตรเครดิตในพอร์ตของคุณ</span>
+      <button class="btn-sm" id="selectAllCardsBtn">เลือกทั้งหมด</button>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </div>
+
+  <!-- TAB 1: ANNUAL PLANNER (Smart Mile AI style) -->
+  <section id="tab-planner">
+    <div class="card">
+      <div class="card-title">หมวดใช้จ่ายที่ใช้ประจำทุกเดือน</div>
+      <div class="card-desc">เลือกหมวดที่ใช้งานจริง กรอกยอดต่อเดือน ระบบจะคำนวณคะแนน ไมล์ และเครดิตเงินคืนรวม 1 ปี (12 เดือน) พร้อมหักค่าธรรมเนียม FX ให้อัตโนมัติ</div>
+      <div class="cat-grid" id="plannerCatPills"></div>
+
+      <div class="inputs-grid" id="plannerInputs"></div>
+
+      <div class="summary-strip">
+        <div class="summary-stat">
+          <small>ยอดใช้จ่ายรวมต่อเดือน</small>
+          <strong id="totalMonthlyText">0 บาท</strong>
         </div>
-    </header>
+        <div class="summary-stat">
+          <small>ยอดใช้จ่ายรวม 1 ปี (12 เดือน)</small>
+          <strong id="totalYearlyText">0 บาท</strong>
+        </div>
+        <div class="summary-stat">
+          <small>อันดับ 1 คุ้มสุดรวม (ต่อปี)</small>
+          <strong id="bestCardAnnualText" style="color:#34d399;">-</strong>
+        </div>
+      </div>
 
-    <!-- Main Container -->
-    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="filter-row">
+        <div class="pill-group" id="plannerGoalBtns">
+          <button class="goal-btn active" data-goal="net">คุ้มสุดรวม (หัก FX)</button>
+          <button class="goal-btn" data-goal="miles">เน้นไมล์สูงสุด</button>
+          <button class="goal-btn" data-goal="cash">เน้นเงินคืนสูงสุด</button>
+        </div>
+        <button class="btn-sm" id="resetPlannerBtn">รีเซ็ตยอดเป็นตัวอย่าง</button>
+      </div>
 
-        <!-- ================= VIEW 1: CALCULATOR ================= -->
-        <section id="view-calc" class="space-y-6">
+      <div class="results-list" id="plannerResults"></div>
+    </div>
+  </section>
 
-            <!-- Input Card -->
-            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 card-shadow space-y-5">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-base font-semibold text-slate-900 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        กรอกรายการที่จะรูดจ่าย
-                    </h2>
-                    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600" id="active-cards-badge">
-                        เลือกใช้ 10/10 บัตร
-                    </span>
-                </div>
+  <!-- TAB 2: QUICK CHECK -->
+  <section id="tab-quick" class="hidden">
+    <div class="card">
+      <div class="card-title">เช็กบัตรก่อนรูดจ่ายจริง</div>
+      <div class="card-desc">กรอกยอดเงินและเลือกหมวดหมู่ที่จะรูดครั้งนี้ เพื่อดูทันทีว่าหยิบใบไหนคุ้มที่สุด</div>
+      <div class="quick-form">
+        <div class="form-group">
+          <label for="quickAmount">ยอดที่จะรูดจ่าย (บาท)</label>
+          <input type="number" id="quickAmount" class="form-control" value="5000" min="0" step="100" />
+        </div>
+        <div class="form-group">
+          <label for="quickCategory">หมวดหมู่รายการ</label>
+          <select id="quickCategory" class="form-control"></select>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div class="pill-group" id="quickGoalBtns">
+          <button class="goal-btn active" data-goal="net">คุ้มสุดรวม (หัก FX)</button>
+          <button class="goal-btn" data-goal="miles">เน้นไมล์สูงสุด</button>
+          <button class="goal-btn" data-goal="cash">เน้นเงินคืนสูงสุด</button>
+        </div>
+      </div>
+      <div class="results-list" id="quickResults"></div>
+    </div>
+  </section>
 
-                <!-- Amount & Category -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Amount -->
-                    <div>
-                        <label for="amount" class="block text-xs font-semibold text-slate-600 mb-1.5">จำนวนเงินที่จ่าย (บาท)</label>
-                        <div class="relative">
-                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-heading font-semibold text-base">฿</span>
-                            <input type="number" id="amount" value="1500" min="1" step="any"
-                                class="w-full pl-9 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 font-heading font-bold text-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
-                                oninput="calculateAll()">
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 mt-2">
-                            <button type="button" onclick="setAmount(500)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">500</button>
-                            <button type="button" onclick="setAmount(1500)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">1,500</button>
-                            <button type="button" onclick="setAmount(5000)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">5,000</button>
-                            <button type="button" onclick="setAmount(10000)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">10,000</button>
-                            <button type="button" onclick="setAmount(30000)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">30,000</button>
-                        </div>
-                    </div>
+  <!-- TAB 3: GUIDE 2570 -->
+  <section id="tab-guide" class="hidden">
+    <div class="card">
+      <div class="card-title">สรุปเงื่อนไขสำคัญบัตรทั้ง 10 ใบ (อัปเดตปี 2570)</div>
+      <div class="card-desc">อ้างอิงเงื่อนไข 1 ม.ค. – 31 ธ.ค. 2570 (ยกเว้นบางโปรโมชั่นที่ระบุวันสิ้นสุดไว้ในรายการ)</div>
+      <div class="guide-grid" id="guideGrid"></div>
+    </div>
+  </section>
+</div>
 
-                    <!-- Category -->
-                    <div>
-                        <label for="category" class="block text-xs font-semibold text-slate-600 mb-1.5">หมวดหมู่ / ร้านค้า</label>
-                        <div class="relative">
-                            <select id="category" onchange="calculateAll()"
-                                class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all appearance-none pr-10">
-                                <optgroup label="กินดื่ม & ช้อปปิ้งในไทย">
-                                    <option value="restaurant">ร้านอาหารทั่วไป (ไม่รวม Delivery/โรงแรม)</option>
-                                    <option value="online">ช้อปปิ้งออนไลน์ (ไม่รวมห้าง/Agoda)</option>
-                                    <option value="department">ห้างสรรพสินค้า (Central / The Mall / EmDistrict ฯลฯ)</option>
-                                    <option value="supermarket_800">ซูเปอร์มาร์เก็ต (ยอด ≥ 800 บาท/สลิป)</option>
-                                    <option value="supermarket_low">ซูเปอร์มาร์เก็ต (ยอด &lt; 800 บาท/สลิป)</option>
-                                    <option value="j_shopping">แบรนด์ญี่ปุ่นในไทย (UNIQLO / LOFT / MUJI / Matsukiyo ฯลฯ)</option>
-                                    <option value="7eleven">ร้านสะดวกซื้อ 7-Eleven</option>
-                                    <option value="amazon">กาแฟ Café Amazon</option>
-                                    <option value="grab">Grab (เรียกรถ / สั่งอาหาร)</option>
-                                    <option value="watsons">Watsons</option>
-                                    <option value="fashion">แฟชั่น / เครื่องสำอาง</option>
-                                    <option value="entertainment">ความบันเทิง / โรงภาพยนตร์</option>
-                                    <option value="general">ใช้จ่ายทั่วไป / อื่นๆ</option>
-                                </optgroup>
-                                <optgroup label="เดินทาง & ท่องเที่ยว">
-                                    <option value="agoda">จองโรงแรม Agoda ล่วงหน้า (ไม่รวมญี่ปุ่น)</option>
-                                    <option value="hotel_airline">โรงแรม / สายการบิน (จ่ายตรง)</option>
-                                    <option value="mrt">เดินทางรถไฟฟ้า MRT</option>
-                                    <option value="bts">เดินทางรถไฟฟ้า BTS</option>
-                                    <option value="transit_other">ขนส่งสาธารณะอื่นๆ</option>
-                                </optgroup>
-                                <optgroup label="ต่างประเทศ (FX)">
-                                    <option value="fx_jpy">รูดหน้าร้านที่ญี่ปุ่น (สกุลเงิน JPY)</option>
-                                    <option value="fx_asean">สกุลเงิน SGD / IDR / MYR / VND</option>
-                                    <option value="fx_restricted">สกุลเงิน EEA / UK / จีน (CNY) / นิวซีแลนด์ (NZD)</option>
-                                    <option value="fx_general">สกุลเงินต่างประเทศอื่นๆ (เช่น USD / HKD / KRW)</option>
-                                </optgroup>
-                                <optgroup label="หมวดยกเว้นบ่อย (ต้องเช็กให้ดี)">
-                                    <option value="makro">Makro / Makro PRO / ขายส่ง</option>
-                                    <option value="ewallet">เติม e-Wallet / TrueMoney Wallet</option>
-                                    <option value="gov">หน่วยงานราชการ / จ่ายภาษี</option>
-                                    <option value="utilities_fuel">ค่าน้ำ-ไฟ / ปั๊มน้ำมัน / ประกัน / กองทุน</option>
-                                </optgroup>
-                            </select>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        </div>
-                        <p id="category-hint" class="text-xs text-slate-500 mt-2 leading-snug">
-                            เลือกหมวดเพื่อตรวจสอบเรตพิเศษ เพดาน และข้อยกเว้นปี 2570
-                        </p>
-                    </div>
-                </div>
+<script>
+  const CATEGORIES = [
+    { id: 'general', name: 'ทั่วไปอื่นๆ', icon: '💳', defaultMonthly: 10000, note: 'ยอดรูดทั่วไปในประเทศ' },
+    { id: 'dining', name: 'ร้านอาหาร', icon: '🍜', defaultMonthly: 6000, note: 'ร้านอาหารทั่วไป (ไม่รวม Delivery)' },
+    { id: 'japan', name: 'ใช้ที่ญี่ปุ่น (JPY)', icon: '🇯🇵', defaultMonthly: 0, note: 'รูดหน้าร้านที่ญี่ปุ่น (สกุลเงินเยน)' },
+    { id: 'agoda', name: 'Agoda (จ่ายล่วงหน้า)', icon: '🏨', defaultMonthly: 0, note: 'ผ่านลิงก์บัตร UOB (ยกเว้นญี่ปุ่น)' },
+    { id: 'hotel_air', name: 'โรงแรม & สายการบิน', icon: '✈️', defaultMonthly: 0, note: 'จองตรง (Krungsri 5X ขั้นต่ำ 10,000฿/สลิป)' },
+    { id: 'dept', name: 'ห้างสรรพสินค้า', icon: '🏬', defaultMonthly: 5000, note: 'MCC 5311 (Krungsri 5X ขั้นต่ำ 5,000฿/สลิป)' },
+    { id: 'dutyfree', name: 'Duty Free', icon: '🛍️', defaultMonthly: 0, note: 'MCC 5309 ทั่วโลก' },
+    { id: 'online_th', name: 'ออนไลน์ไทย', icon: '🛒', defaultMonthly: 4000, note: 'Shopee / Lazada / เว็บไทยที่เข้าเงื่อนไข' },
+    { id: 'jshop', name: 'แบรนด์ญี่ปุ่นในไทย', icon: '🎌', defaultMonthly: 0, note: 'UNIQLO, LOFT, MUJI, Matsukiyo, UFM' },
+    { id: 'super', name: 'ซูเปอร์มาร์เก็ต', icon: '🥦', defaultMonthly: 4000, note: 'MCC 5411 (ไม่รวม Makro)' },
+    { id: 'fx_asean', name: 'ตปท. SGD/IDR/MYR/VND', icon: '🌏', defaultMonthly: 0, note: 'สิงคโปร์ อินโดฯ มาเลฯ เวียดนาม' },
+    { id: 'fx_other', name: 'ต่างประเทศ (FX อื่นๆ)', icon: '🌍', defaultMonthly: 0, note: 'ไม่รวมญี่ปุ่น, EEA, UK, จีน, นิวซีแลนด์' },
+    { id: 'eea_cn', name: 'EEA / UK / จีน / NZ', icon: '🇨🇳', defaultMonthly: 0, note: 'KTC World/UnionPay ยกเว้น X2' },
+    { id: 'mrt_amazon', name: 'MRT & Café Amazon', icon: '🚇', defaultMonthly: 2000, note: 'UOB ONE ได้ 3% (UOB อื่นยกเว้น)' },
+    { id: 'seven', name: '7-Eleven', icon: '🏪', defaultMonthly: 1500, note: 'UOB ONE ได้ 2% (UOB อื่นยกเว้นปี 70)' },
+    { id: 'grab', name: 'Grab / Watsons', icon: '🛵', defaultMonthly: 2000, note: 'UOB ONE ได้ 2%' },
+    { id: 'makro_ewallet', name: 'Makro / e-Wallet / ราชการ', icon: '🏛️', defaultMonthly: 0, note: 'UOB ยกเว้นคะแนนทั้งหมดตั้งแต่ 1 ม.ค. 70' }
+  ];
 
-                <!-- Optimization Goal & Mile Valuation -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 pt-1">
-                    <div class="sm:col-span-7">
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">เป้าหมายความคุ้มค่า</label>
-                        <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200/70">
-                            <button type="button" onclick="setGoal('all')" id="goal-all" class="py-2 px-2 rounded-xl text-xs font-heading font-semibold transition-all bg-slate-900 text-white shadow-sm">
-                                คุ้มสุดรวม
-                            </button>
-                            <button type="button" onclick="setGoal('miles')" id="goal-miles" class="py-2 px-2 rounded-xl text-xs font-heading font-medium transition-all text-slate-600 hover:text-slate-900">
-                                เน้นไมล์
-                            </button>
-                            <button type="button" onclick="setGoal('cashback')" id="goal-cashback" class="py-2 px-2 rounded-xl text-xs font-heading font-medium transition-all text-slate-600 hover:text-slate-900">
-                                เน้นเงินคืน
-                            </button>
-                        </div>
-                    </div>
+  const CARDS = [
+    {
+      id: 'uob_privi', name: 'UOB PRIVI Miles', bank: 'UOB', type: 'miles',
+      fxRate: 0.025, hasStrictFee: false, feeNote: 'ฟรีเมื่อยอด 300,000฿/ปี (มิฉะนั้น 4,280฿)',
+      mileProgram: 'ROP / Asia Miles',
+      guide: [
+        'Agoda ผ่านลิงก์บัตร: 5฿ = 1 คะแนน (13.5฿/ไมล์) จำกัด 6,000 คะแนน/เดือน ถึง 15 พ.ย. 70',
+        'สกุลเงิน SGD/IDR/MYR/VND: 12฿ = 1 คะแนน (32.4฿/ไมล์) จำกัด 3,000 คะแนน/เดือน',
+        'ทั่วไป: 15฿ = 1 คะแนน (40.5฿/ไมล์ ROP/Asia Miles)',
+        'ปี 2570 ยกเว้น: TrueMoney, 7-Eleven, ขนส่งสาธารณะ, ราชการ, e-Wallet, Makro',
+        'เลานจ์สุวรรณภูมิ 2 ครั้ง/ปี เมื่อยอด 200,000฿/ปี (การบินไทย)'
+      ]
+    },
+    {
+      id: 'uob_premier', name: 'UOB Premier', bank: 'UOB', type: 'miles',
+      fxRate: 0.025, hasStrictFee: false, feeNote: 'ค่าธรรมเนียมยกเว้นได้ตามเงื่อนไขธนาคาร',
+      mileProgram: 'ROP / Asia Miles',
+      guide: [
+        'X4 ที่ห้างสรรพสินค้า & Duty Free ทั่วโลก (MCC 5311, 5309)',
+        'X2 ใช้จ่ายทั่วไปในประเทศและสกุลเงินต่างประเทศ (25฿ = 2 คะแนน)',
+        'เครดิตเงินคืน 5% ที่ซูเปอร์ฯ ร่วมรายการ (≥800฿/สลิป)',
+        'เครื่องดื่มฟรี 20,000 แก้ว/เดือน + ตั๋วหนัง SF 69฿',
+        'ปี 2570 ยกเว้น: TrueMoney, 7-Eleven, ขนส่งสาธารณะ, ราชการ, e-Wallet, Makro'
+      ]
+    },
+    {
+      id: 'uob_one', name: 'UOB ONE', bank: 'UOB', type: 'cash',
+      fxRate: 0.025, hasStrictFee: false, feeNote: 'ฟรีเมื่อมียอดใช้จ่ายตามเงื่อนไข',
+      mileProgram: 'Cashback',
+      guide: [
+        'เครดิตเงินคืน 3%: MRT และ Café Amazon (BTS ถูกตัดออกแล้ว)',
+        'เครดิตเงินคืน 2%: 7-Eleven, Grab และ Watsons',
+        'เพดานหมวด 3% + 2% รวมกันสูงสุด 500฿/เดือน',
+        'เครดิตเงินคืน 1%: ยอดอื่นที่เข้าเงื่อนไข (สูงสุด 2,000฿/รอบบัญชี)',
+        'ดูหนัง SF 1 ฟรี 1 (2 สิทธิ์/เดือน รวม 1,000 สิทธิ์/เดือน)'
+      ]
+    },
+    {
+      id: 'uob_tmrw', name: 'UOB TMRW', bank: 'UOB', type: 'cash',
+      fxRate: 0.025, hasStrictFee: false, feeNote: 'ฟรีค่าธรรมเนียมรายปีเมื่อใช้จ่ายตามเกณฑ์',
+      mileProgram: 'Cashback',
+      guide: [
+        'ปกติ 2%: แฟชั่น, ความบันเทิง, ร้านสะดวกซื้อ (สูงสุดหมวดละ 300฿/เดือน)',
+        'ภารกิจ 3% (จ่ายบิล 2 + โอนเงิน 2/เดือน): เลือก 3 จาก 8 หมวด (สูงสุดหมวดละ 300฿/เดือน)',
+        'หมวดอื่นๆ คืน 1% (รวมทั้งหมดสูงสุด 2,000฿/เดือน)',
+        'ระยะเวลาโปร 1 ม.ค. – 31 ส.ค. 2570',
+        'ปี 2570 ยกเว้น: TrueMoney, 7-Eleven, ขนส่งสาธารณะ, ราชการ, e-Wallet, Makro'
+      ]
+    },
+    {
+      id: 'ktc_jcb_ult', name: 'KTC JCB ULTIMATE', bank: 'KTC', type: 'miles',
+      fxRate: 0.02, hasStrictFee: false, feeNote: 'ฟรีค่าธรรมเนียมรายปีตลอดชีพ',
+      mileProgram: 'ROP / JAL (KTC FOREVER)',
+      guide: [
+        'สกุลเงินต่างประเทศทุกประเทศ (รวมญี่ปุ่น): รับคะแนน 2 เท่า ไม่จำกัดยอด',
+        'คะแนน KTC FOREVER ไม่มีวันหมดอายุ (25฿ = 2 คะแนน ตปท.)',
+        'Miracle Lounge สุวรรณภูมิ 2 ครั้ง/ปี (บินการบินไทยระหว่างประเทศ)',
+        'เลานจ์สนามบินญี่ปุ่น & ฮาวาย (ถึง 31 มี.ค. 70)',
+        'ประกันการเดินทางสูงสุด 20 ล้านบาท'
+      ]
+    },
+    {
+      id: 'ktc_world', name: 'KTC WORLD REWARDS MC', bank: 'KTC', type: 'miles',
+      fxRate: 0.02, hasStrictFee: false, feeNote: 'ฟรีค่าธรรมเนียมรายปีตลอดชีพ',
+      mileProgram: 'ROP / Asia Miles',
+      guide: [
+        'สกุลเงินต่างประเทศ 2 เท่า (ยกเว้น EEA, UK, จีน, NZ และ MCC ที่กำหนดในญี่ปุ่น)',
+        'Mastercard Priceless Specials (พักฟรี 1 คืน, กอล์ฟลด 50%)',
+        'Miracle Lounge สุวรรณภูมิ 2 ครั้ง/ปี (บินการบินไทยระหว่างประเทศ)',
+        'ประกันการเดินทางสูงสุด 20 ล้านบาท'
+      ]
+    },
+    {
+      id: 'ktc_up', name: 'KTC UNIONPAY DIAMOND', bank: 'KTC', type: 'miles',
+      fxRate: 0.02, hasStrictFee: false, feeNote: 'ฟรีค่าธรรมเนียมรายปีตลอดชีพ',
+      mileProgram: 'ROP / Asia Miles',
+      guide: [
+        'สกุลเงินต่างประเทศ 2 เท่า (ยกเว้น EEA, UK, จีน, NZ)',
+        'Miracle Lounge สุวรรณภูมิ 2 ครั้ง/ปี (บินการบินไทยระหว่างประเทศ)',
+        'ประกันการเดินทางสูงสุด 20 ล้านบาท'
+      ]
+    },
+    {
+      id: 'ks_sig', name: 'Krungsri Visa Signature', bank: 'Krungsri', type: 'miles',
+      fxRate: 0.025, hasStrictFee: false, feeNote: 'ยกเว้นได้ตามเกณฑ์ยอดใช้จ่าย',
+      mileProgram: 'ROP / AirAsia (2:1)',
+      guide: [
+        'เรตปกติ: 25฿ = 1 พอยต์ (แลก ROP/AirAsia 2:1 = 50฿/ไมล์)',
+        'ห้างฯ ที่ร่วมรายการ: 5X เมื่อรูด ≥5,000฿/สลิป (สูงสุด 8,000 พอยต์พิเศษ/เดือน)',
+        'สายการบิน & โรงแรม: 5X เมื่อรูด ≥10,000฿/สลิป (1 ม.ค. – 30 มิ.ย. 70)',
+        'เครดิตเงินคืนน้ำมันบางจากสูงสุด 5%, ส่วนลด Embassy 50%'
+      ]
+    },
+    {
+      id: 'ks_jcb_ult', name: 'Krungsri JCB Ultimate', bank: 'Krungsri', type: 'miles',
+      fxRate: 0.025, hasStrictFee: false, feeNote: 'ปีแรกฟรี ปีถัดไป 2,675฿ (ยกเว้นที่ 120,000฿/ปี)',
+      mileProgram: 'JAL (2:1) / ROP (3:1)',
+      guide: [
+        '5X IN JAPAN (หน้าร้านญี่ปุ่น): สูงสุด 8,000 พอยต์พิเศษ/เดือน (~50,000฿/เดือน)',
+        '5X JOY DINING (ร้านอาหารทั่วโลก): สูงสุด 1,600 พอยต์พิเศษ/เดือน (~10,000฿/เดือน)',
+        '5X J SHOPPING (แบรนด์ญี่ปุ่นในไทย): สูงสุด 1,600 พอยต์พิเศษ/เดือน',
+        'แลก JAL 2:1 (หมวด 5X ตก 10฿/ไมล์) / ROP 3:1 (หมวด 5X ตก 15฿/ไมล์)',
+        'เลานจ์ญี่ปุ่น/ฮาวาย + LoungeKey รวม 8 ครั้ง/ปี'
+      ]
+    },
+    {
+      id: 'ttb_abs', name: 'ttb absolute', bank: 'ttb', type: 'miles',
+      fxRate: 0.01, hasStrictFee: false, feeNote: 'ฟรีค่าธรรมเนียมแรกเข้าและรายปีตลอดชีพ',
+      mileProgram: 'ROP / Asia Miles (1.5:1)',
+      guide: [
+        'FX Fee เพียง 1% (ถูกที่สุดในพอร์ต)',
+        'เรตปกติ: 20฿ = 1 คะแนน (แลก ROP/Asia Miles 1.5:1 = 30฿/ไมล์)',
+        'ช้อปปิ้งออนไลน์: 2X ทันที (15฿/ไมล์)',
+        'ท่องเที่ยว & ร้านอาหาร: 2X เพิ่มเมื่อมีสถานะ ttb Superior (AUM 1M+)',
+        'LoungeKey 2 ครั้ง/ปี (ตามเงื่อนไขยอดใช้จ่าย/AUM)'
+      ]
+    }
+  ];
 
-                    <div class="sm:col-span-5">
-                        <label for="mileValue" class="block text-xs font-semibold text-slate-600 mb-1.5">มูลค่าไมล์ที่ประเมิน (บาท/ไมล์)</label>
-                        <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3 py-1.5">
-                            <input type="range" id="mileSlider" min="0.30" max="1.00" step="0.05" value="0.50"
-                                class="w-full accent-emerald-600 cursor-pointer"
-                                oninput="syncMileInput(this.value)">
-                            <input type="number" id="mileValue" value="0.50" min="0.10" max="2.00" step="0.05"
-                                class="w-16 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-heading font-bold text-slate-900 text-right"
-                                oninput="syncMileSlider(this.value)">
-                        </div>
-                    </div>
-                </div>
+  // State
+  let selectedCats = ['general', 'dining', 'dept', 'online_th', 'super', 'mrt_amazon', 'seven', 'grab'];
+  let monthlyAmounts = {};
+  CATEGORIES.forEach(c => monthlyAmounts[c.id] = c.defaultMonthly);
+  let activePortfolio = new Set(CARDS.map(c => c.id));
+  let plannerGoal = 'net';
+  let quickGoal = 'net';
 
-                <!-- Collapsible Profile Settings -->
-                <div class="border border-slate-200/80 rounded-2xl overflow-hidden">
-                    <button type="button" onclick="toggleProfileDrawer()"
-                        class="w-full px-4 py-3 bg-slate-50/80 hover:bg-slate-100/80 flex items-center justify-between text-left transition-colors">
-                        <span class="text-xs font-heading font-semibold text-slate-800 flex items-center gap-2">
-                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-600"></i>
-                            ตั้งค่าโปรไฟล์บัตรของคุณ (เลือกบัตรที่มี / สถานะ ttb / ภารกิจ TMRW)
-                        </span>
-                        <i id="profile-chevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform"></i>
-                    </button>
+  function isForeignCat(catId) {
+    return ['japan', 'fx_asean', 'fx_other', 'eea_cn'].includes(catId);
+  }
 
-                    <div id="profile-drawer" class="hidden p-4 bg-white border-t border-slate-100 space-y-4">
-                        <!-- Owned Cards Checklist -->
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-semibold text-slate-700">เลือกเฉพาะบัตรที่คุณถืออยู่:</span>
-                                <div class="space-x-2">
-                                    <button type="button" onclick="selectAllCards(true)" class="text-[11px] text-emerald-600 hover:underline font-medium">เลือกทั้งหมด</button>
-                                    <span class="text-slate-300">|</span>
-                                    <button type="button" onclick="selectAllCards(false)" class="text-[11px] text-slate-500 hover:underline">ล้างทั้งหมด</button>
-                                </div>
-                            </div>
-                            <div id="owned-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <!-- Populated via JS -->
-                            </div>
-                        </div>
+  function calcSingleSpend(cardId, catId, amount, isMonthlyMode, opts) {
+    if (amount <= 0) return { miles: 0, cash: 0, fxFee: 0, notes: [] };
+    const { ttbSuperior, tmrwMission } = opts;
+    const notes = [];
+    let miles = 0;
+    let cash = 0;
+    const card = CARDS.find(c => c.id === cardId);
+    const fxFee = isForeignCat(catId) ? amount * card.fxRate : 0;
 
-                        <!-- Special Status & Missions -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
-                            <!-- ttb Superior -->
-                            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-blue-50/60 border border-blue-100 cursor-pointer">
-                                <input type="checkbox" id="ttbSuperior" checked onchange="calculateAll()"
-                                    class="mt-0.5 w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
-                                <div>
-                                    <div class="text-xs font-semibold text-slate-800">สถานะ ttb privilege Superior ขึ้นไป</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">AUM 1M+ ปลดล็อกคะแนน 2X หมวดร้านอาหาร & ท่องเที่ยว</div>
-                                </div>
-                            </label>
+    // 1. UOB PRIVI Miles
+    if (cardId === 'uob_privi') {
+      if (['mrt_amazon', 'seven', 'makro_ewallet'].includes(catId)) {
+        notes.push('ปี 2570 ยกเว้นคะแนนหมวดนี้');
+      } else if (catId === 'agoda') {
+        const capAmt = isMonthlyMode ? 30000 : 30000;
+        const boosted = Math.min(amount, capAmt);
+        const rem = Math.max(0, amount - boosted);
+        const pts = boosted / 5 + rem / 15;
+        miles = pts * (1000 / 2700);
+        if (amount > capAmt) notes.push('Agoda 5฿=1pts เกินเพดาน 30,000฿/เดือน');
+      } else if (catId === 'fx_asean') {
+        const capAmt = 36000;
+        const boosted = Math.min(amount, capAmt);
+        const rem = Math.max(0, amount - boosted);
+        const pts = boosted / 12 + rem / 15;
+        miles = pts * (1000 / 2700);
+        if (amount > capAmt) notes.push('4 สกุลเงิน 12฿=1pts เกินเพดาน 36,000฿/เดือน');
+      } else {
+        miles = (amount / 15) * (1000 / 2700);
+      }
+    }
 
-                            <!-- UOB TMRW Mission -->
-                            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-indigo-50/60 border border-indigo-100 cursor-pointer">
-                                <input type="checkbox" id="tmrwMission" checked onchange="toggleTmrwPills(); calculateAll()"
-                                    class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                                <div>
-                                    <div class="text-xs font-semibold text-slate-800">ทำภารกิจ TMRW Everyday แล้ว</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">โอน 2 + จ่ายบิล 2 ครั้ง/เดือน รับคืนเงิน 3% ใน 3 หมวดที่เลือก</div>
-                                </div>
-                            </label>
-                        </div>
+    // 2. UOB Premier
+    else if (cardId === 'uob_premier') {
+      if (['mrt_amazon', 'seven', 'makro_ewallet'].includes(catId)) {
+        notes.push('ปี 2570 ยกเว้นคะแนนหมวดนี้');
+      } else if (catId === 'super' && amount >= 800) {
+        cash = amount * 0.05;
+        miles = (amount / 25 * 2) * (1000 / 2700);
+        notes.push('รวมเครดิตเงินคืน 5% ซูเปอร์ฯ');
+      } else if (catId === 'dept' || catId === 'dutyfree') {
+        miles = (amount / 25 * 4) * (1000 / 2700);
+      } else {
+        miles = (amount / 25 * 2) * (1000 / 2700);
+      }
+    }
 
-                        <!-- TMRW 3 Categories Selector -->
-                        <div id="tmrw-cats-box" class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
-                            <div class="text-xs font-medium text-slate-700">เลือก 3 หมวดที่ตั้งไว้ในแอป UOB TMRW (<span id="tmrw-selected-count">3</span>/3):</div>
-                            <div id="tmrw-pills" class="flex flex-wrap gap-1.5">
-                                <!-- Populated via JS -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    // 3. UOB ONE
+    else if (cardId === 'uob_one') {
+      if (catId === 'makro_ewallet') {
+        notes.push('ยกเว้นเครดิตเงินคืน');
+      } else if (catId === 'mrt_amazon') {
+        cash = Math.min(amount * 0.03, 500);
+      } else if (catId === 'seven' || catId === 'grab') {
+        cash = Math.min(amount * 0.02, 500);
+      } else {
+        cash = Math.min(amount * 0.01, 2000);
+      }
+    }
+
+    // 4. UOB TMRW
+    else if (cardId === 'uob_tmrw') {
+      if (['mrt_amazon', 'seven', 'makro_ewallet'].includes(catId)) {
+        notes.push('ปี 2570 ยกเว้นเงินคืนหมวดนี้');
+      } else if (tmrwMission && ['dining', 'dept', 'super', 'hotel_air', 'agoda'].includes(catId)) {
+        cash = Math.min(amount * 0.03, 300);
+        if (amount * 0.03 > 300) notes.push('แตะเพดาน 300฿/หมวด/เดือน');
+      } else {
+        cash = Math.min(amount * 0.01, 2000);
+      }
+    }
+
+    // 5. KTC JCB ULTIMATE
+    else if (cardId === 'ktc_jcb_ult') {
+      const ptsPerBaht = isForeignCat(catId) ? (2 / 25) : (1 / 25);
+      // KTC 2 pts = 1 mile ROP/JAL typical promo or 2:1 standard JAL/ROP
+      miles = (amount * ptsPerBaht) / 2;
+      if (catId === 'japan') notes.push('รับคะแนน 2X ไม่จำกัดยอด');
+    }
+
+    // 6. KTC WORLD REWARDS MC
+    else if (cardId === 'ktc_world') {
+      const isExcludedFX = ['eea_cn', 'japan'].includes(catId);
+      const mult = (isForeignCat(catId) && !isExcludedFX) ? 2 : 1;
+      miles = (amount / 25 * mult) / 2;
+      if (catId === 'eea_cn') notes.push('ยกเว้น 2X (EEA/UK/จีน/NZ)');
+      if (catId === 'japan') notes.push('บาง MCC ในญี่ปุ่นยกเว้น 2X');
+    }
+
+    // 7. KTC UNIONPAY DIAMOND
+    else if (cardId === 'ktc_up') {
+      const isExcludedFX = catId === 'eea_cn';
+      const mult = (isForeignCat(catId) && !isExcludedFX) ? 2 : 1;
+      miles = (amount / 25 * mult) / 2;
+      if (catId === 'eea_cn') notes.push('ยกเว้น 2X (EEA/UK/จีน/NZ)');
+    }
+
+    // 8. Krungsri Visa Signature
+    else if (cardId === 'ks_sig') {
+      if (catId === 'makro_ewallet') {
+        notes.push('ยกเว้นพอยต์');
+      } else if (catId === 'dept') {
+        if (isMonthlyMode || amount >= 5000) {
+          const capAmt = 50000;
+          const boosted = Math.min(amount, capAmt);
+          const rem = Math.max(0, amount - boosted);
+          miles = ((boosted / 25 * 5) + (rem / 25)) / 2;
+          if (!isMonthlyMode) notes.push('เข้าเงื่อนไข 5X (≥5,000฿/สลิป)');
+        } else {
+          miles = (amount / 25) / 2;
+          notes.push('ยอดไม่ถึง 5,000฿/สลิป (ไม่ได้ 5X)');
+        }
+      } else if (catId === 'hotel_air') {
+        if (isMonthlyMode || amount >= 10000) {
+          const capAmt = 50000;
+          const boosted = Math.min(amount, capAmt);
+          const rem = Math.max(0, amount - boosted);
+          miles = ((boosted / 25 * 5) + (rem / 25)) / 2;
+        } else {
+          miles = (amount / 25) / 2;
+          notes.push('ยอดไม่ถึง 10,000฿/สลิป (ไม่ได้ 5X)');
+        }
+      } else {
+        miles = (amount / 25) / 2;
+      }
+    }
+
+    // 9. Krungsri JCB Ultimate (5X)
+    else if (cardId === 'ks_jcb_ult') {
+      if (catId === 'makro_ewallet') {
+        notes.push('ยกเว้นพอยต์');
+      } else if (catId === 'japan') {
+        const capAmt = 50000;
+        const boosted = Math.min(amount, capAmt);
+        const rem = Math.max(0, amount - boosted);
+        const pts = (boosted / 25 * 5) + (rem / 25);
+        miles = pts / 2; // JAL 2:1 (10฿/mile)
+        if (amount > capAmt) notes.push('5X ญี่ปุ่นเกินเพดาน 50,000฿/เดือน');
+      } else if (catId === 'dining' || catId === 'jshop') {
+        const capAmt = 10000;
+        const boosted = Math.min(amount, capAmt);
+        const rem = Math.max(0, amount - boosted);
+        const pts = (boosted / 25 * 5) + (rem / 25);
+        miles = pts / 2; // JAL 2:1
+        if (amount > capAmt) notes.push('5X เกินเพดาน 10,000฿/เดือน');
+      } else {
+        miles = (amount / 25) / 2;
+      }
+    }
+
+    // 10. ttb absolute
+    else if (cardId === 'ttb_abs') {
+      if (catId === 'makro_ewallet') {
+        notes.push('ยกเว้นคะแนน');
+      } else if (catId === 'online_th') {
+        miles = (amount / 20 * 2) / 1.5;
+      } else if (ttbSuperior && ['dining', 'hotel_air', 'agoda', 'fx_other', 'fx_asean', 'japan'].includes(catId)) {
+        miles = (amount / 20 * 2) / 1.5;
+      } else {
+        miles = (amount / 20) / 1.5;
+      }
+    }
+
+    return { miles, cash, fxFee, notes };
+  }
+
+  function formatNum(n, dec = 0) {
+    return Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  function getOpts() {
+    return {
+      mileValue: parseFloat(document.getElementById('mileValue').value) || 0.50,
+      ttbSuperior: document.getElementById('ttbSuperior').checked,
+      tmrwMission: document.getElementById('tmrwMission').checked,
+      hideFeeCards: document.getElementById('hideFeeCards').checked
+    };
+  }
+
+  function renderPortfolio() {
+    const grid = document.getElementById('portfolioGrid');
+    grid.innerHTML = CARDS.map(c => `
+      <label class="port-item">
+        <input type="checkbox" data-card-id="${c.id}" ${activePortfolio.has(c.id) ? 'checked' : ''} />
+        <span><strong>${c.name}</strong><br><small style="color:#64748b">${c.bank}</small></span>
+      </label>
+    `).join('');
+    grid.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('change', () => {
+        if (inp.checked) activePortfolio.add(inp.dataset.cardId);
+        else activePortfolio.delete(inp.dataset.cardId);
+        document.getElementById('togglePortfolioBtn').textContent = `เลือกบัตรที่คุณถืออยู่ (${activePortfolio.size}/${CARDS.length})`;
+        updateAll();
+      });
+    });
+  }
+
+  function renderPlannerPills() {
+    const el = document.getElementById('plannerCatPills');
+    el.innerHTML = CATEGORIES.map(c => `
+      <button class="cat-pill ${selectedCats.includes(c.id) ? 'selected' : ''}" data-cat="${c.id}">
+        <span>${c.icon}</span> ${c.name}
+      </button>
+    `).join('');
+    el.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.cat;
+        if (selectedCats.includes(id)) {
+          selectedCats = selectedCats.filter(x => x !== id);
+        } else {
+          selectedCats.push(id);
+          if (!monthlyAmounts[id]) monthlyAmounts[id] = 3000;
+        }
+        renderPlannerPills();
+        renderPlannerInputs();
+        updatePlannerResults();
+      });
+    });
+  }
+
+  function renderPlannerInputs() {
+    const el = document.getElementById('plannerInputs');
+    if (selectedCats.length === 0) {
+      el.innerHTML = `<div style="color:#64748b;font-size:13px;">กดเลือกหมวดหมู่ด้านบนเพื่อเริ่มกรอกยอดใช้จ่ายต่อเดือนครับ</div>`;
+      return;
+    }
+    el.innerHTML = selectedCats.map(id => {
+      const cat = CATEGORIES.find(c => c.id === id);
+      return `
+        <div class="spend-box">
+          <div class="spend-box-header">
+            <span>${cat.icon} ${cat.name}</span>
+            <button class="spend-box-remove" data-remove="${id}" title="นำออก">×</button>
+          </div>
+          <div class="spend-input-wrap">
+            <input type="number" min="0" step="500" data-input="${id}" value="${monthlyAmounts[id] || 0}" />
+            <span>บาท / เดือน</span>
+          </div>
+          <div class="spend-box-note">${cat.note}</div>
+        </div>
+      `;
+    }).join('');
+
+    el.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedCats = selectedCats.filter(x => x !== btn.dataset.remove);
+        renderPlannerPills();
+        renderPlannerInputs();
+        updatePlannerResults();
+      });
+    });
+    el.querySelectorAll('[data-input]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        monthlyAmounts[inp.dataset.input] = parseFloat(inp.value) || 0;
+        updatePlannerResults();
+      });
+    });
+  }
+
+  function renderCardResults(containerId, items, goal, mileValue, suffix) {
+    const el = document.getElementById(containerId);
+    if (items.length === 0) {
+      el.innerHTML = `<div style="text-align:center;color:#64748b;padding:24px;">กรุณาเลือกบัตรในพอร์ตอย่างน้อย 1 ใบครับ</div>`;
+      return;
+    }
+
+    items.sort((a, b) => {
+      if (goal === 'miles') return b.miles - a.miles || b.netValue - a.netValue;
+      if (goal === 'cash') return b.cash - a.cash || b.netValue - a.netValue;
+      return b.netValue - a.netValue;
+    });
+
+    el.innerHTML = items.map((r, i) => {
+      let mainText = `${formatNum(r.netValue)} ฿`;
+      let subText = `มูลค่าสุทธิ ${suffix}`;
+      if (goal === 'miles') {
+        mainText = `${formatNum(r.miles)} ไมล์`;
+        subText = `มูลค่าราว ${formatNum(r.miles * mileValue)} ฿`;
+      } else if (goal === 'cash') {
+        mainText = `${formatNum(r.cash)} ฿`;
+        subText = r.miles > 0 ? `+ ${formatNum(r.miles)} ไมล์` : 'เครดิตเงินคืนสุทธิ';
+      } else {
+        const parts = [];
+        if (r.miles > 0) parts.push(`${formatNum(r.miles)} ไมล์`);
+        if (r.cash > 0) parts.push(`เงินคืน ${formatNum(r.cash)} ฿`);
+        if (r.fxFee > 0) parts.push(`หัก FX -${formatNum(r.fxFee)} ฿`);
+        subText = parts.join(' • ') || 'ไม่ได้รับคะแนน/เงินคืน';
+      }
+
+      const ratePct = r.totalSpend > 0 ? (r.netValue / r.totalSpend * 100) : 0;
+      const uniqueNotes = [...new Set(r.notes)];
+
+      return `
+        <div class="result-card ${i === 0 ? 'rank-1' : ''}">
+          <div class="result-left">
+            <div class="result-title-row">
+              <span class="rank-badge">#${i + 1}</span>
+              <span class="card-name">${r.card.name}</span>
+              <span class="bank-tag">${r.card.bank}</span>
             </div>
-
-            <!-- ================= WINNER CARD ================= -->
-            <div id="winner-section">
-                <!-- Populated dynamically -->
-            </div>
-
-            <!-- ================= RANKED LIST ================= -->
-            <div class="bg-white rounded-3xl border border-slate-200/80 card-shadow overflow-hidden">
-                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
-                    <div>
-                        <h3 class="text-sm font-semibold text-slate-900">อันดับความคุ้มค่าทุกใบในพอร์ต</h3>
-                        <p class="text-[11px] text-slate-500">คำนวณหักส่วนต่างค่าความเสี่ยง FX 2.5% (หรือ 1% สำหรับ ttb) แล้ว</p>
-                    </div>
-                    <button type="button" onclick="copySummary()"
-                        class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-heading font-medium flex items-center gap-1.5 transition shrink-0">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        <span id="copy-btn-text">คัดลอกสรุปผล</span>
-                    </button>
-                </div>
-                <div id="ranking-list" class="divide-y divide-slate-100">
-                    <!-- Populated dynamically -->
-                </div>
-            </div>
-
-            <!-- Footer Note -->
-            <p class="text-center text-[11px] text-slate-400 px-4 leading-relaxed">
-                RoodCard อัปเดตเงื่อนไขสิทธิประโยชน์และข้อยกเว้นปี 2570 (1 ม.ค. – 31 ธ.ค. 2570)<br>
-                โปรดตรวจสอบเพดานคะแนน/เครดิตเงินคืนสะสมคงเหลือในรอบเดือนของคุณก่อนทำรายการ
-            </p>
-        </section>
-
-        <!-- ================= VIEW 2: 2027 REFERENCE GUIDE ================= -->
-        <section id="view-guide" class="hidden space-y-5">
-            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 card-shadow space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">ฐานข้อมูลเงื่อนไขบัตรปี 2570 (10 ใบ)</h2>
-                        <p class="text-xs text-slate-500">สรุปเรตคะแนน อัตราแลกไมล์ เพดานรายเดือน และข้อยกเว้นสำคัญ</p>
-                    </div>
-                    <div class="relative sm:w-60">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="guide-search" placeholder="ค้นหาชื่อบัตร, ญี่ปุ่น, Agoda..."
-                            class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
-                            oninput="renderGuide()">
-                    </div>
-                </div>
-
-                <!-- Critical 2027 UOB Alert -->
-                <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200/80 text-xs text-rose-900 space-y-1">
-                    <div class="font-heading font-semibold flex items-center gap-1.5 text-rose-800">
-                        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-                        กฎเหล็กปี 2570 เครือ UOB (เริ่ม 1 ม.ค. 2570)
-                    </div>
-                    <p class="leading-relaxed text-rose-800/90">
-                        บัตรในเครือ UOB จะ <strong>ยกเว้นคะแนนและเครดิตเงินคืน (0%)</strong> สำหรับ:
-                        <strong>TrueMoney Wallet, 7-Eleven, ขนส่งสาธารณะ (MCC 4111, 4112, 4131, 4784), หน่วยงานราชการ (MCC 9222, 9311, 9399, 9402, 9405), เติมเงิน e-Wallet (MCC 6540), Makro/Makro PRO (MCC 5199), สาธารณูปโภค (MCC 4900), ปั๊มน้ำมัน และกองทุน/ประกัน</strong>
-                        <br><span class="underline font-medium">ข้อยกเว้นเดียว:</span> บัตร <strong>UOB ONE</strong> ยังให้คืนเงิน <strong>3% ที่ MRT</strong> และ <strong>2% ที่ 7-Eleven</strong>
-                    </p>
-                </div>
-            </div>
-
-            <div id="guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Populated via JS -->
-            </div>
-        </section>
-
-    </main>
-
-    <script>
-        // ================= CARD MASTER DATA =================
-        const ALL_CARDS = [
-            { id: 'uob_privi', name: 'UOB PRIVI Miles Infinite', bank: 'UOB', badgeColor: 'bg-slate-900' },
-            { id: 'uob_premier', name: 'UOB Premier', bank: 'UOB', badgeColor: 'bg-zinc-600' },
-            { id: 'uob_tmrw', name: 'UOB TMRW', bank: 'UOB', badgeColor: 'bg-indigo-600' },
-            { id: 'uob_one', name: 'UOB ONE', bank: 'UOB', badgeColor: 'bg-sky-800' },
-            { id: 'ktc_jcb', name: 'KTC JCB ULTIMATE', bank: 'KTC', badgeColor: 'bg-amber-800' },
-            { id: 'ktc_world', name: 'KTC World Rewards MC', bank: 'KTC', badgeColor: 'bg-neutral-800' },
-            { id: 'ktc_up', name: 'KTC UnionPay Diamond', bank: 'KTC', badgeColor: 'bg-red-800' },
-            { id: 'kcc_sig', name: 'Krungsri Visa Signature', bank: 'KCC', badgeColor: 'bg-yellow-700' },
-            { id: 'kcc_jcb', name: 'Krungsri JCB Ultimate', bank: 'KCC', badgeColor: 'bg-amber-600' },
-            { id: 'ttb_abs', name: 'ttb absolute', bank: 'ttb', badgeColor: 'bg-blue-700' }
-        ];
-
-        const TMRW_CATEGORIES = [
-            { id: 'restaurant', label: 'ร้านอาหาร' },
-            { id: 'department', label: 'ห้างสรรพสินค้า' },
-            { id: 'supermarket', label: 'ซูเปอร์มาร์เก็ต' },
-            { id: 'travel', label: 'ท่องเที่ยว (Agoda/โรงแรม)' },
-            { id: 'fashion', label: 'แฟชั่น/เครื่องสำอาง' },
-            { id: 'entertainment', label: 'ความบันเทิง' },
-            { id: 'convenience', label: 'ร้านสะดวกซื้อ (ยกเว้น 7-11)' },
-            { id: 'transit', label: 'ขนส่งสาธารณะ (ยกเว้นปี 70)' }
-        ];
-
-        const CATEGORY_HINTS = {
-            '7eleven': '⚠️ ตั้งแต่ 1 ม.ค. 2570 บัตร UOB ส่วนใหญ่ยกเว้นคะแนน/เงินคืนที่ 7-Eleven เหลือเพียง UOB ONE ที่ยังได้คืนเงิน 2%',
-            'mrt': '🔥 UOB ONE ยังให้เครดิตเงินคืน 3% สำหรับ MRT (รวมเพดาน 500 ฿/เดือน) ส่วนบัตร UOB อื่นโดนยกเว้นหมด',
-            'bts': '⚠️ ปี 2570 BTS หลุดจากหมวด 3% ของ UOB ONE แล้ว เหลือเรตทั่วไป 1% (บัตร UOB อื่นโดนยกเว้น 0%)',
-            'agoda': '✨ UOB PRIVI Miles จองผ่านลิงก์เฉพาะของบัตรและจ่ายล่วงหน้า (ไม่รวมญี่ปุ่น) ได้ 5 ฿ = 1 pt (~13.5 ฿/ไมล์) จำกัด 6,000 pt/ด.',
-            'fx_jpy': '🇯🇵 ญี่ปุ่นหน้าร้าน: Krungsri JCB Ultimate ได้ 5X (10 ฿/ไมล์ JAL หรือ 15 ฿/ไมล์ ROP, จำกัด 8,000 pt/ด.) ส่วน KTC JCB ได้ X2 ไม่จำกัดยอด',
-            'fx_asean': '🌏 UOB PRIVI Miles ได้ 12 ฿ = 1 pt (32.4 ฿/ไมล์) สำหรับ SGD, IDR, MYR, VND จำกัด 3,000 pt/ด.',
-            'fx_restricted': '⚠️ KTC World Rewards MC และ UnionPay Diamond ยกเว้นคะแนน 2X ใน EEA/UK/จีน/นิวซีแลนด์ (ttb absolute เด่นเรื่องค่า FX 1%)',
-            'j_shopping': '🛍️ Krungsri JCB Ultimate ได้ 5X แบรนด์ญี่ปุ่นในไทย (UNIQLO ถึง 28 ก.พ. 70, LOFT, MUJI, NITORI, Matsukiyo ฯลฯ) จำกัด 1,600 pt/ด.',
-            'department': '🏬 Krungsri Signature ได้ 5X ทุกๆ 5,000 ฿/สลิป (จำกัด 8,000 pt/ด.) ส่วน UOB Premier ได้ X4 ไม่มีขั้นต่ำ',
-            'hotel_airline': '✈️ Krungsri Signature ได้ 5X ทุกๆ 10,000 ฿/สลิป (1 ม.ค. – 30 มิ.ย. 2570) ส่วน ttb Superior ได้ 2X ไม่มีขั้นต่ำ',
-            'makro': '🚫 กฎปี 2570: เครือ UOB ยกเว้นคะแนน/เงินคืนที่ Makro และ Makro PRO ทุกสาขา',
-            'ewallet': '🚫 กฎปี 2570: เครือ UOB ยกเว้นคะแนน/เงินคืนสำหรับการเติมเงิน e-Wallet และ TrueMoney Wallet',
-            'gov': '🚫 กฎปี 2570: เครือ UOB ยกเว้นคะแนน/เงินคืนสำหรับการชำระภาษีและหน่วยงานราชการ',
-            'utilities_fuel': '🚫 หมวดสาธารณูปโภค (น้ำ/ไฟ) ปั๊มน้ำมัน ประกัน และกองทุน ถูกยกเว้นในบัตรเกือบทุกใบ'
-        };
-
-        // ================= APP STATE =================
-        let state = {
-            goal: 'all', // 'all' | 'miles' | 'cashback'
-            ownedCards: ALL_CARDS.map(c => c.id),
-            tmrwSelected: ['restaurant', 'department', 'supermarket'],
-            lastSummaryText: ''
-        };
-
-        // ================= UI INTERACTIONS =================
-        function switchTab(tab) {
-            const calcEl = document.getElementById('view-calc');
-            const guideEl = document.getElementById('view-guide');
-            const btnCalc = document.getElementById('tab-calc');
-            const btnGuide = document.getElementById('tab-guide');
-
-            if (tab === 'calc') {
-                calcEl.classList.remove('hidden');
-                guideEl.classList.add('hidden');
-                btnCalc.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all bg-white text-slate-900 shadow-sm flex items-center gap-1.5';
-                btnGuide.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
-            } else {
-                calcEl.classList.add('hidden');
-                guideEl.classList.remove('hidden');
-                btnGuide.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all bg-white text-slate-900 shadow-sm flex items-center gap-1.5';
-                btnCalc.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
-            }
-            lucide.createIcons();
-        }
-
-        function setAmount(val) {
-            document.getElementById('amount').value = val;
-            calculateAll();
-        }
-
-        function setGoal(goal) {
-            state.goal = goal;
-            ['all', 'miles', 'cashback'].forEach(g => {
-                const el = document.getElementById(`goal-${g}`);
-                if (g === goal) {
-                    el.className = 'py-2 px-2 rounded-xl text-xs font-heading font-semibold transition-all bg-slate-900 text-white shadow-sm';
-                } else {
-                    el.className = 'py-2 px-2 rounded-xl text-xs font-heading font-medium transition-all text-slate-600 hover:text-slate-900';
-                }
-            });
-            calculateAll();
-        }
-
-        function syncMileInput(val) {
-            document.getElementById('mileValue').value = Number(val).toFixed(2);
-            calculateAll();
-        }
-
-        function syncMileSlider(val) {
-            const clamped = Math.min(1.0, Math.max(0.3, parseFloat(val) || 0.5));
-            document.getElementById('mileSlider').value = clamped;
-            calculateAll();
-        }
-
-        function toggleProfileDrawer() {
-            const drawer = document.getElementById('profile-drawer');
-            const chevron = document.getElementById('profile-chevron');
-            const isHidden = drawer.classList.contains('hidden');
-            if (isHidden) {
-                drawer.classList.remove('hidden');
-                chevron.style.transform = 'rotate(180deg)';
-            } else {
-                drawer.classList.add('hidden');
-                chevron.style.transform = 'rotate(0deg)';
-            }
-        }
-
-        function renderOwnedCardsCheckboxes() {
-            const grid = document.getElementById('owned-cards-grid');
-            grid.innerHTML = ALL_CARDS.map(card => {
-                const checked = state.ownedCards.includes(card.id);
-                return `
-                    <label class="flex items-center gap-2 p-2 rounded-xl border ${checked ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'} cursor-pointer text-xs">
-                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleOwnedCard('${card.id}')"
-                            class="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold text-white ${card.badgeColor}">${card.bank}</span>
-                        <span class="font-medium text-slate-800 truncate">${card.name}</span>
-                    </label>
-                `;
-            }).join('');
-            document.getElementById('active-cards-badge').textContent = `เลือกใช้ ${state.ownedCards.length}/${ALL_CARDS.length} บัตร`;
-        }
-
-        function toggleOwnedCard(id) {
-            if (state.ownedCards.includes(id)) {
-                state.ownedCards = state.ownedCards.filter(c => c !== id);
-            } else {
-                state.ownedCards.push(id);
-            }
-            renderOwnedCardsCheckboxes();
-            calculateAll();
-        }
-
-        function selectAllCards(flag) {
-            state.ownedCards = flag ? ALL_CARDS.map(c => c.id) : [];
-            renderOwnedCardsCheckboxes();
-            calculateAll();
-        }
-
-        function toggleTmrwPills() {
-            const active = document.getElementById('tmrwMission').checked;
-            const box = document.getElementById('tmrw-cats-box');
-            box.style.opacity = active ? '1' : '0.45';
-            box.style.pointerEvents = active ? 'auto' : 'none';
-        }
-
-        function renderTmrwPills() {
-            const container = document.getElementById('tmrw-pills');
-            container.innerHTML = TMRW_CATEGORIES.map(cat => {
-                const selected = state.tmrwSelected.includes(cat.id);
-                return `
-                    <button type="button" onclick="toggleTmrwCategory('${cat.id}')"
-                        class="text-[11px] px-2.5 py-1 rounded-lg border font-medium transition-all ${
-                            selected
-                                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                                : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300'
-                        }">
-                        ${cat.label}
-                    </button>
-                `;
-            }).join('');
-            document.getElementById('tmrw-selected-count').textContent = state.tmrwSelected.length;
-        }
-
-        function toggleTmrwCategory(catId) {
-            if (state.tmrwSelected.includes(catId)) {
-                state.tmrwSelected = state.tmrwSelected.filter(id => id !== catId);
-            } else {
-                if (state.tmrwSelected.length >= 3) state.tmrwSelected.shift();
-                state.tmrwSelected.push(catId);
-            }
-            renderTmrwPills();
-            calculateAll();
-        }
-
-        function fmt(num, digits = 2) {
-            return Number(num).toLocaleString('th-TH', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-        }
-
-        // ================= CORE CALCULATION ENGINE (2027) =================
-        function calculateAll() {
-            const amount = Math.max(0, parseFloat(document.getElementById('amount').value) || 0);
-            const category = document.getElementById('category').value;
-            const mileVal = Math.max(0.05, parseFloat(document.getElementById('mileValue').value) || 0.50);
-            const isTtbSuperior = document.getElementById('ttbSuperior').checked;
-            const isTmrwMission = document.getElementById('tmrwMission').checked;
-
-            // Update Category Hint
-            const hintEl = document.getElementById('category-hint');
-            if (CATEGORY_HINTS[category]) {
-                hintEl.textContent = CATEGORY_HINTS[category];
-                hintEl.className = 'text-xs text-emerald-800 bg-emerald-50/80 border border-emerald-200/60 px-2.5 py-1.5 rounded-xl mt-2 font-medium leading-snug';
-            } else {
-                hintEl.textContent = 'เลือกหมวดเพื่อตรวจสอบเรตพิเศษ เพดาน และข้อยกเว้นปี 2570';
-                hintEl.className = 'text-xs text-slate-500 mt-2 leading-snug';
-            }
-
-            const isFX = category.startsWith('fx_');
-            // Standard cards charge ~2.5% FX fee; ttb absolute charges 1% FX fee (1.5% savings advantage on FX)
-            const standardFxCost = isFX ? amount * 0.025 : 0;
-            const ttbFxCost = isFX ? amount * 0.01 : 0;
-
-            // UOB 2027 blanket exclusions (except UOB ONE for 7-Eleven & MRT)
-            const uobBlanketExcluded = ['7eleven', 'mrt', 'bts', 'transit_other', 'makro', 'ewallet', 'gov', 'utilities_fuel'];
-            const uobOneExcluded = ['makro', 'ewallet', 'gov', 'utilities_fuel'];
-            const generalExcluded = ['utilities_fuel'];
-
-            const results = [];
-
-            // 1. UOB PRIVI Miles Infinite
-            if (state.ownedCards.includes('uob_privi')) {
-                const excluded = uobBlanketExcluded.includes(category);
-                let netVal = 0, grossVal = 0, rateLabel = '0 คะแนน', rewardText = '0 ไมล์', note = '', warning = false;
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นปี 2570 (7-11/ขนส่ง/e-Wallet/ราชการ/Makro/สาธารณูปโภค)';
-                } else if (category === 'agoda') {
-                    const rawPts = amount / 5;
-                    const pts = Math.min(rawPts, 6000);
-                    const miles = (pts / 2700) * 1000;
-                    grossVal = miles * mileVal;
-                    netVal = grossVal;
-                    rateLabel = '13.5 ฿/ไมล์ (5฿=1pt)';
-                    rewardText = `${fmt(miles, 0)} ไมล์ (${fmt(pts, 0)} pt)`;
-                    warning = rawPts > 6000;
-                    note = warning ? '⚠️ ชนเพดาน Agoda สูงสุด 6,000 pt/เดือน (ยอด 30,000 ฿)' : 'จองผ่านลิงก์เฉพาะของบัตร & จ่ายล่วงหน้า (ถึง 15 พ.ย. 70)';
-                } else if (category === 'fx_asean') {
-                    const rawPts = amount / 12;
-                    const pts = Math.min(rawPts, 3000);
-                    const miles = (pts / 2700) * 1000;
-                    grossVal = miles * mileVal;
-                    netVal = grossVal - standardFxCost;
-                    rateLabel = '32.4 ฿/ไมล์ (12฿=1pt)';
-                    rewardText = `${fmt(miles, 0)} ไมล์ (${fmt(pts, 0)} pt)`;
-                    warning = rawPts > 3000;
-                    note = warning ? '⚠️ ชนเพดาน 3,000 pt/เดือน (ยอด 36,000 ฿) | หัก FX 2.5%' : 'เรตพิเศษ 4 สกุลเงิน (SGD/IDR/MYR/VND) | หัก FX 2.5%';
-                } else {
-                    const isSuper = category.startsWith('supermarket');
-                    const eligibleAmt = isSuper ? Math.min(amount, 200000) : amount;
-                    const pts = eligibleAmt / 15;
-                    const miles = (pts / 2700) * 1000;
-                    grossVal = miles * mileVal;
-                    netVal = grossVal - standardFxCost;
-                    rateLabel = '40.5 ฿/ไมล์ (15฿=1pt)';
-                    rewardText = `${fmt(miles, 0)} ไมล์ (${fmt(pts, 0)} pt)`;
-                    note = isFX
-                        ? 'เรตปกติ 15 ฿ = 1 pt (2,700 pt = 1,000 ROP/Asia Miles) | หัก FX 2.5%'
-                        : (isSuper && amount > 200000 ? '⚠️ ซูเปอร์มาร์เก็ตจำกัด 200,000 ฿/รอบบัญชี' : 'ROP / Asia Miles (Qatar/EVA ใช้ 5,000 pt = 1,000 ไมล์)');
-                }
-
-                results.push({
-                    id: 'uob_privi', name: 'UOB PRIVI Miles Infinite', bank: 'UOB', badgeColor: 'bg-slate-900',
-                    type: 'miles', rateLabel, grossVal, netVal, rewardText, note, excluded, warning
-                });
-            }
-
-            // 2. UOB Premier
-            if (state.ownedCards.includes('uob_premier')) {
-                const excluded = uobBlanketExcluded.includes(category);
-                let type = 'miles', netVal = 0, grossVal = 0, rateLabel = '0 คะแนน', rewardText = '0 pt', note = '', warning = false;
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นปี 2570 ไม่ให้คะแนนสะสม';
-                } else if (category === 'supermarket_800') {
-                    type = 'cashback';
-                    grossVal = amount * 0.05;
-                    netVal = grossVal;
-                    rateLabel = 'คืนเงิน 5% (ซูเปอร์ฯ)';
-                    rewardText = `เงินคืน ฿${fmt(grossVal)}`;
-                    note = 'ยอด 800 ฿ ขึ้นไป/เซลส์สลิป ที่ซูเปอร์มาร์เก็ตที่ร่วมรายการ';
-                } else if (category === 'department') {
-                    // X4 points (25 THB = 4 pts -> 6.25 THB/pt). Approx 0.12 THB/pt when redeemed at dept store (up to 15% discount)
-                    const pts = (amount / 25) * 4;
-                    grossVal = pts * 0.12;
-                    netVal = grossVal;
-                    rateLabel = 'X4 คะแนน (6.25฿/pt)';
-                    rewardText = `${fmt(pts, 0)} pt (~฿${fmt(grossVal)})`;
-                    note = 'ห้างสรรพสินค้า & Duty Free ทั่วโลก แลกลดเพิ่มสูงสุด 15%';
-                } else {
-                    const pts = (amount / 25) * 2;
-                    grossVal = pts * 0.10;
-                    netVal = grossVal - standardFxCost;
-                    rateLabel = 'X2 คะแนน (12.5฿/pt)';
-                    rewardText = `${fmt(pts, 0)} pt (~฿${fmt(grossVal)})`;
-                    note = isFX
-                        ? 'เรต X2 สกุลเงินต่างประเทศ | หักค่าธรรมเนียม FX 2.5%'
-                        : (category === 'supermarket_low' ? 'ยอดไม่ถึง 800 ฿ จึงไม่ได้คืนเงิน 5% (ได้ X2 แทน)' : 'เรต X2 ทุกการใช้จ่ายในประเทศ');
-                }
-
-                results.push({
-                    id: 'uob_premier', name: 'UOB Premier', bank: 'UOB', badgeColor: 'bg-zinc-600',
-                    type, rateLabel, grossVal, netVal, rewardText, note, excluded, warning
-                });
-            }
-
-            // 3. UOB TMRW (1 Jan - 31 Aug 2027)
-            if (state.ownedCards.includes('uob_tmrw')) {
-                const excluded = uobBlanketExcluded.includes(category);
-                let netVal = 0, grossVal = 0, rateLabel = '0%', rewardText = '฿0.00', note = '', warning = false;
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นปี 2570 (7-11/ขนส่งสาธารณะ/e-Wallet/ราชการ/Makro ได้ 0%)';
-                } else {
-                    // Map app category to TMRW category
-                    let tmrwCatMatch = null;
-                    if (category === 'restaurant') tmrwCatMatch = 'restaurant';
-                    else if (category === 'department' || category === 'j_shopping') tmrwCatMatch = 'department';
-                    else if (category.startsWith('supermarket')) tmrwCatMatch = 'supermarket';
-                    else if (category === 'agoda' || category === 'hotel_airline') tmrwCatMatch = 'travel';
-                    else if (category === 'fashion') tmrwCatMatch = 'fashion';
-                    else if (category === 'entertainment') tmrwCatMatch = 'entertainment';
-
-                    const default2PctCats = ['fashion', 'entertainment'];
-
-                    if (isTmrwMission && tmrwCatMatch && state.tmrwSelected.includes(tmrwCatMatch)) {
-                        const raw = amount * 0.03;
-                        grossVal = Math.min(raw, 300);
-                        netVal = grossVal - standardFxCost;
-                        rateLabel = 'คืนเงิน 3%';
-                        rewardText = `เงินคืน ฿${fmt(grossVal)}`;
-                        warning = raw > 300;
-                        note = warning ? '⚠️ ชนเพดานหมวด 3% สูงสุด 300 ฿/หมวด/เดือน' : 'ทำภารกิจครบ (โอน 2 + จ่ายบิล 2 ครั้ง) | เพดานรวม 2,000 ฿/ด.';
-                    } else if (!isTmrwMission && default2PctCats.includes(category)) {
-                        const raw = amount * 0.02;
-                        grossVal = Math.min(raw, 300);
-                        netVal = grossVal - standardFxCost;
-                        rateLabel = 'คืนเงิน 2%';
-                        rewardText = `เงินคืน ฿${fmt(grossVal)}`;
-                        warning = raw > 300;
-                        note = warning ? '⚠️ ชนเพดานหมวด 2% สูงสุด 300 ฿/หมวด/เดือน' : 'เรตปกติ 2% (ทำภารกิจครบจะได้ 3%)';
-                    } else {
-                        const raw = amount * 0.01;
-                        grossVal = Math.min(raw, 2000);
-                        netVal = grossVal - standardFxCost;
-                        rateLabel = 'คืนเงิน 1%';
-                        rewardText = `เงินคืน ฿${fmt(grossVal)}`;
-                        note = isFX
-                            ? 'เรตทั่วไป 1% | หักค่าธรรมเนียม FX 2.5%'
-                            : (isTmrwMission ? 'หมวดนี้ไม่ได้อยู่ใน 3 หมวดที่เลือก (ได้เรตทั่วไป 1%)' : 'เรตทั่วไป 1% (เพดานรวมทั้งบัตร 2,000 ฿/เดือน)');
-                    }
-                }
-
-                results.push({
-                    id: 'uob_tmrw', name: 'UOB TMRW', bank: 'UOB', badgeColor: 'bg-indigo-600',
-                    type: 'cashback', rateLabel, grossVal, netVal, rewardText, note, excluded, warning
-                });
-            }
-
-            // 4. UOB ONE (2027)
-            if (state.ownedCards.includes('uob_one')) {
-                const excluded = uobOneExcluded.includes(category);
-                let netVal = 0, grossVal = 0, rateLabel = '0%', rewardText = '฿0.00', note = '', warning = false;
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นปี 2570 (Makro / e-Wallet / ราชการ / สาธารณูปโภค ได้ 0%)';
-                } else if (['mrt', 'amazon'].includes(category)) {
-                    const raw = amount * 0.03;
-                    grossVal = Math.min(raw, 500);
-                    netVal = grossVal;
-                    rateLabel = 'คืนเงิน 3%';
-                    rewardText = `เงินคืน ฿${fmt(grossVal)}`;
-                    warning = raw > 500;
-                    note = warning ? '⚠️ ชนเพดานหมวด 3%+2% รวมกันสูงสุด 500 ฿/เดือน' : 'หมวดพิเศษ 3% ปี 2570 (เพดานรวม 3%+2% ไม่เกิน 500 ฿/เดือน)';
-                } else if (['7eleven', 'grab', 'watsons'].includes(category)) {
-                    const raw = amount * 0.02;
-                    grossVal = Math.min(raw, 500);
-                    netVal = grossVal;
-                    rateLabel = 'คืนเงิน 2%';
-                    rewardText = `เงินคืน ฿${fmt(grossVal)}`;
-                    warning = raw > 500;
-                    note = warning ? '⚠️ ชนเพดานหมวด 3%+2% รวมกันสูงสุด 500 ฿/เดือน' : 'ข้อยกเว้นพิเศษปี 70: 7-Eleven / Grab / Watsons ยังได้คืนเงิน 2%';
-                } else {
-                    const raw = amount * 0.01;
-                    grossVal = Math.min(raw, 2000);
-                    netVal = grossVal - standardFxCost;
-                    rateLabel = 'คืนเงิน 1%';
-                    rewardText = `เงินคืน ฿${fmt(grossVal)}`;
-                    note = category === 'bts'
-                        ? 'BTS หลุดโผ 3% ปี 2570 เหลือเรตทั่วไป 1% (เพดาน 2,000 ฿/รอบบัญชี)'
-                        : (isFX ? 'เรตทั่วไป 1% | หักค่าธรรมเนียม FX 2.5%' : 'เรตทั่วไป 1% (เพดานสูงสุด 2,000 ฿/รอบบัญชี)');
-                }
-
-                results.push({
-                    id: 'uob_one', name: 'UOB ONE', bank: 'UOB', badgeColor: 'bg-sky-800',
-                    type: 'cashback', rateLabel, grossVal, netVal, rewardText, note, excluded, warning
-                });
-            }
-
-            // 5. KTC JCB ULTIMATE (2027)
-            if (state.ownedCards.includes('ktc_jcb')) {
-                const excluded = generalExcluded.includes(category);
-                let netVal = 0, grossVal = 0, rateLabel = '0 pt', rewardText = '0 ไมล์', note = '';
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นหมวดสาธารณูปโภค/น้ำมัน/ประกัน/กองทุน';
-                } else {
-                    const pts = isFX ? (amount / 25) * 2 : (amount / 25);
-                    const miles = pts / 2; // 2 KTC FOREVER = 1 ROP mile
-                    grossVal = miles * mileVal;
-                    netVal = grossVal - standardFxCost;
-                    rateLabel = isFX ? '25 ฿/ไมล์ (X2 FX)' : '50 ฿/ไมล์ (X1)';
-                    rewardText = `${fmt(miles, 0)} ไมล์ (${fmt(pts, 0)} pt)`;
-                    note = category === 'fx_jpy'
-                        ? 'คุ้มมากในญี่ปุ่น! ได้ X2 ไม่จำกัดยอด & ไม่ยกเว้น MCC (หัก FX 2.5%)'
-                        : (isFX ? 'สกุลเงินต่างประเทศ X2 ไม่จำกัดยอด คะแนนไม่มีวันหมดอายุ (หัก FX 2.5%)' : '2 KTC FOREVER = 1 ROP (คะแนนไม่มีวันหมดอายุ)');
-                }
-
-                results.push({
-                    id: 'ktc_jcb', name: 'KTC JCB ULTIMATE', bank: 'KTC', badgeColor: 'bg-amber-800',
-                    type: 'miles', rateLabel, grossVal, netVal, rewardText, note, excluded, warning: false
-                });
-            }
-
-            // 6. KTC WORLD REWARDS MASTERCARD (2027)
-            if (state.ownedCards.includes('ktc_world')) {
-                const excluded = generalExcluded.includes(category);
-                const isRestrictedFx = category === 'fx_restricted' || category === 'fx_jpy';
-                const earn2x = isFX && !isRestrictedFx;
-                let netVal = 0, grossVal = 0, rateLabel = '0 pt', rewardText = '0 ไมล์', note = '';
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นหมวดสาธารณูปโภค/น้ำมัน/ประกัน/กองทุน';
-                } else {
-                    const pts = earn2x ? (amount / 25) * 2 : (amount / 25);
-                    const miles = pts / 2;
-                    grossVal = miles * mileVal;
-                    netVal = grossVal - standardFxCost;
-                    rateLabel = earn2x ? '25 ฿/ไมล์ (X2 FX)' : '50 ฿/ไมล์ (X1)';
-                    rewardText = `${fmt(miles, 0)} ไมล์ (${fmt(pts, 0)} pt)`;
-                    if (category === 'fx_restricted') note = '⚠️ ยกเว้น X2 ใน EEA/UK/จีน/NZ เหลือ X1 (หัก FX 2.5%)';
-                    else if (category === 'fx_jpy') note = '⚠️ ยกเว้น X2 บาง MCC ในญี่ปุ่น (แนะนำ KTC JCB / Krungsri JCB แทน)';
-                    else if (earn2x) note = 'สกุลเงินต่างประเทศ X2 ไม่จำกัดยอด (หัก FX 2.5%)';
-                    else note = '2 KTC FOREVER = 1 ROP (คะแนนไม่มีวันหมดอายุ)';
-                }
-
-                results.push({
-                    id: 'ktc_world', name: 'KTC World Rewards MC', bank: 'KTC', badgeColor: 'bg-neutral-800',
-                    type: 'miles', rateLabel, grossVal, netVal, rewardText, note, excluded, warning: isRestrictedFx
-                });
-            }
-
-            // 7. KTC UNIONPAY DIAMOND (2027)
-            if (state.ownedCards.includes('ktc_up')) {
-                const excluded = generalExcluded.includes(category);
-                const isRestrictedFx = category === 'fx_restricted';
-                const earn2x = isFX && !isRestrictedFx;
-                let netVal = 0, grossVal = 0, rateLabel = '0 pt', rewardText = '0 ไมล์', note = '';
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นหมวดสาธารณูปโภค/น้ำมัน/ประกัน/กองทุน';
-                } else {
-                    const pts = earn2x ? (amount / 25) * 2 : (amount / 25);
-                    const miles = pts / 2;
-                    grossVal = miles * mileVal;
-                    netVal = grossVal - standardFxCost;
-                    rateLabel = earn2x ? '25 ฿/ไมล์ (X2 FX)' : '50 ฿/ไมล์ (X1)';
-                    rewardText = `${fmt(miles, 0)} ไมล์ (${fmt(pts, 0)} pt)`;
-                    if (isRestrictedFx) note = '⚠️ ยกเว้น X2 ใน EEA/UK/จีน/NZ เหลือ X1 (หัก FX 2.5%)';
-                    else if (earn2x) note = 'สกุลเงินต่างประเทศ X2 ไม่จำกัดยอด (หัก FX 2.5%)';
-                    else note = '2 KTC FOREVER = 1 ROP (คะแนนไม่มีวันหมดอายุ)';
-                }
-
-                results.push({
-                    id: 'ktc_up', name: 'KTC UnionPay Diamond', bank: 'KTC', badgeColor: 'bg-red-800',
-                    type: 'miles', rateLabel, grossVal, netVal, rewardText, note, excluded, warning: isRestrictedFx
-                });
-            }
-
-            // 8. Krungsri Visa Signature (2027)
-            if (state.ownedCards.includes('kcc_sig')) {
-                const excluded = generalExcluded.includes(category);
-                let netVal = 0, grossVal = 0, rateLabel = '0 pt', rewardText = '0 ไมล์', note = '', warning = false;
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นหมวดสาธารณูปโภค/ประกัน/กองทุน (ปั๊มบางจากได้เงินคืนสูงสุด 5%)';
-                } else {
-                    const basePts = amount / 25;
-                    let bonusPts = 0;
-
-                    if (category === 'department' && amount >= 5000) {
-                        const qualifyingBlocks = Math.floor(amount / 5000) * 5000;
-                        const rawBonus = (qualifyingBlocks / 25) * 4; // +4X bonus on top of 1X base = 5X
-                        bonusPts = Math.min(rawBonus, 8000);
-                        warning = rawBonus > 8000;
-                        note = warning
-                            ? '⚠️ ชนเพดานโบนัสห้างฯ สูงสุด 8,000 pt/เดือน (ยอด 50,000 ฿)'
-                            : `5X ห้างสรรพสินค้า (คิดจากยอดเต็มทุก 5,000 ฿/สลิป = ${fmt(qualifyingBlocks, 0)} ฿)`;
-                    } else if (category === 'hotel_airline' && amount >= 10000) {
-                        const qualifyingBlocks = Math.floor(amount / 10000) * 10000;
-                        bonusPts = (qualifyingBlocks / 25) * 4;
-                        note = `5X สายการบิน/โรงแรม (1 ม.ค.–30 มิ.ย. 70, คิดยอดเต็มทุก 10,000 ฿/สลิป = ${fmt(qualifyingBlocks, 0)} ฿)`;
-                    } else {
-                        if (category === 'department') note = '⚠️ ยอดไม่ถึง 5,000 ฿/สลิป จึงได้เรตปกติ 1X (50 ฿/ไมล์)';
-                        else if (category === 'hotel_airline') note = '⚠️ ยอดไม่ถึง 10,000 ฿/สลิป จึงได้เรตปกติ 1X (50 ฿/ไมล์)';
-                        else note = isFX ? 'เรตปกติ 25 ฿ = 1 pt (2 pt = 1 ROP/AirAsia) | หัก FX 2.5%' : '2 กรุงศรี พอยต์ = 1 ROP / AirAsia';
-                    }
-
-                    const totalPts = basePts + bonusPts;
-                    const miles = totalPts / 2;
-                    grossVal = miles * mileVal;
-                    netVal = grossVal - standardFxCost;
-                    const effRate = miles > 0 ? amount / miles : 50;
-                    rateLabel = bonusPts > 0 ? `${fmt(effRate, 1)} ฿/ไมล์ (5X)` : '50 ฿/ไมล์ (1X)';
-                    rewardText = `${fmt(miles, 0)} ไมล์ (${fmt(totalPts, 0)} pt)`;
-                }
-
-                results.push({
-                    id: 'kcc_sig', name: 'Krungsri Visa Signature', bank: 'KCC', badgeColor: 'bg-yellow-700',
-                    type: 'miles', rateLabel, grossVal, netVal, rewardText, note, excluded, warning
-                });
-            }
-
-            // 9. Krungsri JCB Ultimate (21 Oct 2026 - 31 Dec 2027)
-            if (state.ownedCards.includes('kcc_jcb')) {
-                const excluded = generalExcluded.includes(category);
-                let netVal = 0, grossVal = 0, rateLabel = '0 pt', rewardText = '0 ไมล์', note = '', warning = false;
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นหมวดสาธารณูปโภค/ประกัน/กองทุน';
-                } else {
-                    const basePts = amount / 25;
-                    let bonusPts = 0;
-
-                    if (category === 'fx_jpy') {
-                        const rawBonus = (amount / 25) * 4;
-                        bonusPts = Math.min(rawBonus, 8000);
-                        warning = rawBonus > 8000;
-                        note = warning
-                            ? '⚠️ ชนเพดานโบนัสญี่ปุ่น 8,000 pt/เดือน (ยอด 50,000 ฿) | 2 pt = 1 JAL (3 pt = 1 ROP)'
-                            : '5X ญี่ปุ่นหน้าร้าน (ไม่รวมออนไลน์) | 10 ฿/ไมล์ JAL หรือ 15 ฿/ไมล์ ROP (หัก FX 2.5%)';
-                    } else if (category === 'restaurant') {
-                        const rawBonus = (amount / 25) * 4;
-                        bonusPts = Math.min(rawBonus, 1600);
-                        warning = rawBonus > 1600;
-                        note = warning
-                            ? '⚠️ ชนเพดานโบนัสร้านอาหาร 1,600 pt/เดือน (ยอด 10,000 ฿)'
-                            : '5X ร้านอาหารทั่วโลก (ไม่รวม Delivery/โรงแรม/e-Wallet) | 10 ฿/ไมล์ JAL';
-                    } else if (category === 'j_shopping') {
-                        const rawBonus = (amount / 25) * 4;
-                        bonusPts = Math.min(rawBonus, 1600);
-                        warning = rawBonus > 1600;
-                        note = warning
-                            ? '⚠️ ชนเพดานโบนัส J Shopping 1,600 pt/เดือน (ยอด 10,000 ฿)'
-                            : '5X แบรนด์ญี่ปุ่นในไทย (UNIQLO ถึง 28 ก.พ. 70, LOFT, MUJI, Matsukiyo ฯลฯ)';
-                    } else {
-                        note = isFX
-                            ? 'เรตปกติ 25 ฿ = 1 pt (2 pt = 1 JAL/AirAsia, 3 pt = 1 ROP) | หัก FX 2.5%'
-                            : '2 พอยต์ = 1 JAL/AirAsia (3 พอยต์ = 1 ROP)';
-                    }
-
-                    const totalPts = basePts + bonusPts;
-                    const miles = totalPts / 2; // Best conversion: 2 pts = 1 JAL / AirAsia mile
-                    grossVal = miles * mileVal;
-                    netVal = grossVal - standardFxCost;
-                    const effRate = miles > 0 ? amount / miles : 50;
-                    rateLabel = bonusPts > 0 ? `${fmt(effRate, 1)} ฿/ไมล์ JAL (5X)` : '50 ฿/ไมล์ JAL (1X)';
-                    rewardText = `${fmt(miles, 0)} ไมล์ JAL (${fmt(totalPts, 0)} pt)`;
-                }
-
-                results.push({
-                    id: 'kcc_jcb', name: 'Krungsri JCB Ultimate', bank: 'KCC', badgeColor: 'bg-amber-600',
-                    type: 'miles', rateLabel, grossVal, netVal, rewardText, note, excluded, warning
-                });
-            }
-
-            // 10. ttb absolute (2027)
-            if (state.ownedCards.includes('ttb_abs')) {
-                const excluded = generalExcluded.includes(category);
-                let netVal = 0, grossVal = 0, rateLabel = '0 pt', rewardText = '0 ไมล์', note = '';
-
-                if (excluded) {
-                    note = '🚫 ยกเว้นหมวดสาธารณูปโภค/น้ำมัน/ประกัน/กองทุน';
-                } else {
-                    const isOnline = category === 'online' || category === 'agoda';
-                    const isSuperiorBonus = isTtbSuperior && ['restaurant', 'hotel_airline'].includes(category);
-                    const earn2x = isOnline || isSuperiorBonus;
-
-                    const pts = earn2x ? (amount / 20) * 2 : (amount / 20);
-                    const miles = pts / 1.5; // 1.5 pts = 1 ROP / Asia Mile
-                    grossVal = miles * mileVal;
-                    netVal = grossVal - ttbFxCost; // Only 1% FX fee!
-
-                    if (isFX) {
-                        rateLabel = '30 ฿/ไมล์ + FX 1%';
-                        note = 'เด่นสุดเรื่องเรตเงิน: ค่าความเสี่ยง FX เพียง 1% (ประหยัดกว่าบัตรทั่วไป 1.5%)';
-                    } else if (earn2x) {
-                        rateLabel = '15 ฿/ไมล์ (2X)';
-                        note = isOnline
-                            ? 'ช้อปปิ้งออนไลน์รับคะแนน 2 เท่า (1.5 pt = 1 ROP/Asia Mile)'
-                            : 'สิทธิ์ ttb Superior (AUM 1M+): ร้านอาหาร & ท่องเที่ยวรับคะแนน 2 เท่า';
-                    } else {
-                        rateLabel = '30 ฿/ไมล์ (1X)';
-                        note = 'ทุก 20 ฿ = 1 pt (1.5 pt = 1 ROP/Asia Mile) ฟรีค่าธรรมเนียมรายปี';
-                    }
-                    rewardText = `${fmt(miles, 0)} ไมล์ (${fmt(pts, 0)} pt)`;
-                }
-
-                results.push({
-                    id: 'ttb_abs', name: 'ttb absolute', bank: 'ttb', badgeColor: 'bg-blue-700',
-                    type: 'miles', rateLabel, grossVal, netVal, rewardText, note, excluded, warning: false
-                });
-            }
-
-            // ================= SORTING LOGIC =================
-            results.sort((a, b) => {
-                if (a.excluded !== b.excluded) return a.excluded ? 1 : -1;
-
-                if (state.goal === 'miles') {
-                    if (a.type === 'miles' && b.type !== 'miles') return -1;
-                    if (b.type === 'miles' && a.type !== 'miles') return 1;
-                } else if (state.goal === 'cashback') {
-                    if (a.type === 'cashback' && b.type !== 'cashback') return -1;
-                    if (b.type === 'cashback' && a.type !== 'cashback') return 1;
-                }
-                return b.netVal - a.netVal;
-            });
-
-            renderWinner(results, amount, isFX);
-            renderRankingList(results, amount, isFX);
-            buildCopySummary(results, amount, category);
-        }
-
-        function renderWinner(results, amount, isFX) {
-            const container = document.getElementById('winner-section');
-            if (results.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white border border-slate-200 rounded-3xl p-6 text-center space-y-2 card-shadow">
-                        <p class="font-heading font-semibold text-slate-800">ยังไม่ได้เลือกบัตรในโปรไฟล์</p>
-                        <p class="text-xs text-slate-500">เปิดเมนู "ตั้งค่าโปรไฟล์บัตรของคุณ" ด้านบนเพื่อเลือกบัตรที่ถืออยู่</p>
-                    </div>
-                `;
-                return;
-            }
-
-            const winner = results[0];
-            if (winner.excluded) {
-                container.innerHTML = `
-                    <div class="bg-rose-50 border border-rose-200 rounded-3xl p-6 text-center space-y-2">
-                        <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-rose-100 text-rose-600 mb-1">
-                            <i data-lucide="shield-alert" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-rose-900 text-base">หมวดนี้ถูกยกเว้นคะแนน/เงินคืนในบัตรที่เลือกทั้งหมด</h3>
-                        <p class="text-xs text-rose-700">แนะนำชำระด้วยการโอน QR / เงินสด เพื่อหลีกเลี่ยงค่าธรรมเนียมแฝง</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            const netPct = amount > 0 ? (winner.netVal / amount) * 100 : 0;
-            const fxBadge = isFX
-                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/10 text-amber-300 text-[11px] font-medium">หักค่าธรรมเนียม FX แล้ว</span>`
-                : '';
-
-            container.innerHTML = `
-                <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white rounded-3xl p-5 sm:p-6 winner-shadow relative overflow-hidden border border-emerald-500/20">
-                    <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-500/15 rounded-full blur-2xl pointer-events-none"></div>
-                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="space-y-2">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-heading font-semibold border border-emerald-400/30">
-                                    <i data-lucide="award" class="w-3.5 h-3.5"></i> แนะนำรูดใบนี้คุ้มสุด
-                                </span>
-                                ${fxBadge}
-                            </div>
-                            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">${winner.name}</h2>
-                            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-                                <span class="px-2 py-0.5 rounded-md bg-white/10 text-white font-semibold">${winner.rateLabel}</span>
-                                <span>• ${winner.note}</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:text-right min-w-[175px] shrink-0">
-                            <div class="text-[11px] text-slate-300">มูลค่าสุทธิที่ได้รับ</div>
-                            <div class="font-heading text-2xl sm:text-3xl font-bold ${winner.netVal >= 0 ? 'text-emerald-400' : 'text-rose-400'} leading-tight">
-                                ${winner.netVal >= 0 ? '' : '-'}฿${fmt(Math.abs(winner.netVal))}
-                            </div>
-                            <div class="text-xs text-slate-200 font-medium mt-0.5">${winner.rewardText}</div>
-                            <div class="text-[11px] text-emerald-300/90 mt-0.5">คิดเป็น ${fmt(netPct, 2)}% สุทธิ</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            lucide.createIcons();
-        }
-
-        function renderRankingList(results, amount, isFX) {
-            const container = document.getElementById('ranking-list');
-            container.innerHTML = results.map((card, index) => {
-                const isFirst = index === 0 && !card.excluded;
-                let statusPill = '';
-                if (card.excluded) {
-                    statusPill = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-700">ยกเว้นปี 2570</span>`;
-                } else if (card.warning) {
-                    statusPill = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">ติดเพดาน/เงื่อนไข</span>`;
-                } else if (isFirst) {
-                    statusPill = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">อันดับ 1</span>`;
-                } else {
-                    statusPill = `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-500">#${index + 1}</span>`;
-                }
-
-                const fxSubText = isFX && !card.excluded
-                    ? `<div class="text-[10px] text-slate-400">ก่อนหัก FX: ฿${fmt(card.grossVal)}</div>`
-                    : '';
-
-                return `
-                    <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${card.excluded ? 'bg-slate-50/70 opacity-75' : 'hover:bg-slate-50/90'} transition-colors">
-                        <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-xl ${card.badgeColor} text-white flex items-center justify-center font-heading text-[10px] font-bold shrink-0 shadow-sm mt-0.5">
-                                ${card.bank}
-                            </div>
-                            <div class="space-y-0.5">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-heading font-semibold text-sm text-slate-900">${card.name}</span>
-                                    ${statusPill}
-                                </div>
-                                <div class="text-xs font-semibold text-slate-700">${card.rateLabel}</div>
-                                <div class="text-[11px] ${card.excluded ? 'text-rose-600 font-medium' : 'text-slate-500'} leading-snug">${card.note}</div>
-                            </div>
-                        </div>
-
-                        <div class="sm:text-right pl-12 sm:pl-0 shrink-0">
-                            <div class="font-heading font-bold text-base ${card.excluded ? 'text-slate-400 line-through' : (card.netVal >= 0 ? 'text-slate-900' : 'text-rose-600')}">
-                                ${card.netVal >= 0 ? '' : '-'}฿${fmt(Math.abs(card.netVal))}
-                            </div>
-                            <div class="text-xs text-slate-600 font-medium">${card.rewardText}</div>
-                            ${fxSubText}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function buildCopySummary(results, amount, category) {
-            const catLabel = document.querySelector(`#category option[value="${category}"]`)?.textContent || category;
-            const valid = results.filter(r => !r.excluded).slice(0, 3);
-            if (valid.length === 0) {
-                state.lastSummaryText = `RoodCard 2027: ยอด ฿${fmt(amount)} (${catLabel}) — ไม่มีบัตรที่ได้คะแนน/เงินคืนในหมวดนี้`;
-                return;
-            }
-            const lines = valid.map((c, i) => `${i + 1}. ${c.name}: ${c.rewardText} (สุทธิ ฿${fmt(c.netVal)})`);
-            state.lastSummaryText = `RoodCard 2027 สรุปบัตรคุ้มสุด\nยอด ฿${fmt(amount)} | ${catLabel}\n${lines.join('\n')}`;
-        }
-
-        function copySummary() {
-            const textarea = document.createElement('textarea');
-            textarea.value = state.lastSummaryText;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-
-            const btnText = document.getElementById('copy-btn-text');
-            btnText.textContent = 'คัดลอกแล้ว!';
-            setTimeout(() => { btnText.textContent = 'คัดลอกสรุปผล'; }, 1800);
-        }
-
-        // ================= GUIDE VIEW RENDERER =================
-        function renderGuide() {
-            const query = (document.getElementById('guide-search')?.value || '').toLowerCase().trim();
-            const guides = [
-                {
-                    name: 'UOB PRIVI Miles Infinite', bank: 'UOB', color: 'bg-slate-900',
-                    tags: ['5 ฿ = 1 pt Agoda', '12 ฿ = 1 pt อาเซียน', '15 ฿ = 1 pt ทั่วไป'],
-                    bullets: [
-                        'Agoda (ลิงก์เฉพาะ & จ่ายล่วงหน้า ไม่รวมญี่ปุ่น): 5 ฿ = 1 pt (13.5 ฿/ไมล์) จำกัด 6,000 pt/ด. (ถึง 15 พ.ย. 70)',
-                        '4 สกุลเงิน (SGD, IDR, MYR, VND): 12 ฿ = 1 pt (32.4 ฿/ไมล์) จำกัด 3,000 pt/ด.',
-                        'ทั่วไป: 15 ฿ = 1 pt (2,700 pt = 1,000 ROP/Asia Miles | 3,000 pt = PG | 5,000 pt = QR/BR)',
-                        'ค่าธรรมเนียมรายปี 4,280 ฿ ตั้งแต่ปีที่ 2 (ยกเว้นเมื่อรูดครบ 300,000 ฿/ปี)',
-                        'เลานจ์สุวรรณภูมิ 2 ครั้ง/ปี เมื่อบินการบินไทยและรูดครบ 200,000 ฿/ปี'
-                    ]
-                },
-                {
-                    name: 'UOB Premier', bank: 'UOB', color: 'bg-zinc-600',
-                    tags: ['X4 ห้าง/Duty Free', 'X2 ทั่วไป/FX', 'คืนเงิน 5% ซูเปอร์ฯ'],
-                    bullets: [
-                        'X4 คะแนน: ห้างสรรพสินค้าและ Duty Free ทั่วโลก (MCC 5311, 5309)',
-                        'X2 คะแนน: ทุกการใช้จ่ายในประเทศและสกุลเงินต่างประเทศ',
-                        'เครดิตเงินคืน 5%: ซูเปอร์มาร์เก็ตที่ร่วมรายการ เมื่อรูด ≥ 800 ฿/สลิป',
-                        'ฟรีเครื่องดื่ม 20,000 แก้ว/เดือน (% ARABICA, Tim Hortons, Ralphs, D’ARK ฯลฯ)',
-                        'Miracle Lounge สุวรรณภูมิ 2 ครั้ง/ปี (เกณฑ์ปี 70: 50,000 ฿ ช่วง ส.ค.–ธ.ค. 69 | เกณฑ์ปี 71: 120,000 ฿/ปี)'
-                    ]
-                },
-                {
-                    name: 'UOB TMRW (1 ม.ค. – 31 ส.ค. 2570)', bank: 'UOB', color: 'bg-indigo-600',
-                    tags: ['3% เลือก 3 หมวด', '2% ปกติ', 'เพดาน 2,000 ฿/ด.'],
-                    bullets: [
-                        'ทำภารกิจ (โอน 2 + จ่ายบิล 2 ครั้ง/ด. ผ่านบัญชี TMRW Everyday): คืนเงิน 3% ใน 3 จาก 8 หมวดที่เลือก (สูงสุด 300 ฿/หมวด/ด.)',
-                        'ไม่ทำภารกิจ: คืนเงิน 2% ในหมวดแฟชั่น/เครื่องสำอาง, ความบันเทิง, ร้านสะดวกซื้อ',
-                        'หมวดอื่นๆ: คืนเงิน 1% (เพดานรวมทั้งบัตรสูงสุด 2,000 ฿/เดือน)',
-                        '⚠️ แม้เลือกร้านสะดวกซื้อหรือขนส่งสาธารณะ แต่ 7-Eleven และขนส่งฯ (MCC 4111/4112/4131/4784) ถูกยกเว้น 0% ปี 2570'
-                    ]
-                },
-                {
-                    name: 'UOB ONE (ปี 2570)', bank: 'UOB', color: 'bg-sky-800',
-                    tags: ['3% MRT / Amazon', '2% 7-11 / Grab / Watsons', '1% ทั่วไป'],
-                    bullets: [
-                        'คืนเงิน 3%: รถไฟฟ้า MRT และ Café Amazon',
-                        'คืนเงิน 2%: 7-Eleven (ข้อยกเว้นพิเศษเครือ UOB ปี 70!), Grab และ Watsons',
-                        'เพดานหมวด 3% และ 2%: รวมกันสูงสุด 500 ฿/บัญชีบัตร/เดือน',
-                        'คืนเงิน 1%: ยอดใช้จ่ายอื่นที่เข้าเงื่อนไข (รวมถึง BTS ที่หลุดโผ 3% ปี 70) สูงสุด 2,000 ฿/รอบบัญชี'
-                    ]
-                },
-                {
-                    name: 'Krungsri JCB Ultimate (ถึง 31 ธ.ค. 2570)', bank: 'KCC', color: 'bg-amber-600',
-                    tags: ['5X ญี่ปุ่น JPY', '5X ร้านอาหาร', '5X แบรนด์ญี่ปุ่น'],
-                    bullets: [
-                        '5X ในญี่ปุ่น (JPY หน้าร้าน ไม่รวมออนไลน์): จำกัดโบนัส 8,000 pt/ด. (ยอดรูด 50,000 ฿/ด.)',
-                        '5X ร้านอาหารทั่วโลก (ไม่รวม Delivery/โรงแรม/e-Wallet): จำกัดโบนัส 1,600 pt/ด. (ยอด 10,000 ฿/ด.)',
-                        '5X J Shopping (UNIQLO ถึง 28 ก.พ. 70, LOFT, MUJI, Matsukiyo ฯลฯ): จำกัดโบนัส 1,600 pt/ด.',
-                        'แลกไมล์: 2 pt = 1 JAL / AirAsia (หมวด 5X = 10 ฿/ไมล์) | 3 pt = 1 ROP (15 ฿/ไมล์)',
-                        'ค่าธรรมเนียมรายปี 2,675 ฿ (ฟรีปีแรก ปีถัดไปยกเว้นเมื่อรูดครบ 120,000 ฿/ปี)'
-                    ]
-                },
-                {
-                    name: 'Krungsri Visa Signature (ปี 2570)', bank: 'KCC', color: 'bg-yellow-700',
-                    tags: ['5X ห้าง (ทุก 5,000฿)', '5X บิน/โรงแรม (ทุก 10,000฿)'],
-                    bullets: [
-                        'เรตพื้นฐาน: 25 ฿ = 1 กรุงศรี พอยต์ (2 pt = 1 ROP / AirAsia = 50 ฿/ไมล์)',
-                        '5X ห้างสรรพสินค้า (Central, Central App, The Mall, EmDistrict): ทุกๆ 5,000 ฿/สลิป (สูงสุด 8,000 pt/ด.)',
-                        '5X สายการบิน & โรงแรมที่ร่วมรายการ: ทุกๆ 10,000 ฿/สลิป (1 ม.ค. – 30 มิ.ย. 2570)',
-                        'เครดิตเงินคืนปั๊มบางจากสูงสุด 5%, ส่วนลดโรงหนัง Embassy 50%'
-                    ]
-                },
-                {
-                    name: 'ttb absolute (ปี 2570)', bank: 'ttb', color: 'bg-blue-700',
-                    tags: ['FX Fee 1%', '2X ออนไลน์', '1.5 pt = 1 ไมล์'],
-                    bullets: [
-                        'เรตพื้นฐาน: 20 ฿ = 1 pt (1.5 pt = 1 ROP / Asia Mile = 30 ฿/ไมล์)',
-                        '2X คะแนน (15 ฿/ไมล์): ช้อปปิ้งออนไลน์ที่เข้าเงื่อนไข (ทุกสถานะบัตร)',
-                        'สถานะ ttb Superior ขึ้นไป (AUM 1M+): รับ 2X เพิ่มในหมวดร้านอาหารและท่องเที่ยว',
-                        'ค่าธรรมเนียมแปลงสกุลเงินต่างประเทศ (FX Fee) เพียง 1% (ถูกกว่าบัตรทั่วไปที่คิด 2.5%)',
-                        'ฟรีค่าธรรมเนียมรายปีตลอดชีพ + LoungeKey 2 ครั้ง/ปี (เกณฑ์ปี 71 ต้องรูดสะสม 100,000 ฿/ปี)'
-                    ]
-                },
-                {
-                    name: 'KTC JCB ULTIMATE (ปี 2570)', bank: 'KTC', color: 'bg-amber-800',
-                    tags: ['X2 ต่างประเทศไม่จำกัด', 'ไม่ยกเว้นญี่ปุ่น'],
-                    bullets: [
-                        '25 ฿ = 1 KTC FOREVER (2 pt = 1 ROP | คะแนนไม่มีวันหมดอายุ)',
-                        'สกุลเงินต่างประเทศ X2 ไม่จำกัดยอด (รวมญี่ปุ่น ไม่ยกเว้น MCC)',
-                        'เลานจ์สนามบินญี่ปุ่น/ฮาวาย (ถึง 31 มี.ค. 70) + Miracle Lounge สุวรรณภูมิ 2 ครั้ง/ปี (บินการบินไทย)'
-                    ]
-                },
-                {
-                    name: 'KTC World Rewards MC / UnionPay Diamond', bank: 'KTC', color: 'bg-neutral-800',
-                    tags: ['X2 ต่างประเทศ (มีข้อยกเว้น)', 'Miracle Lounge 2 ครั้ง'],
-                    bullets: [
-                        '25 ฿ = 1 KTC FOREVER (2 pt = 1 ROP | คะแนนไม่มีวันหมดอายุ)',
-                        'สกุลเงินต่างประเทศ X2 ไม่จำกัดยอด (ยกเว้น EEA, UK, จีน, นิวซีแลนด์ และบาง MCC ญี่ปุ่นสำหรับ MC)',
-                        'Miracle Lounge สุวรรณภูมิ 2 ครั้ง/ปี เมื่อแสดงบัตรพร้อม Boarding Pass การบินไทยระหว่างประเทศ',
-                        'ประกันเดินทางสูงสุด 20 ล้านบาท + กระเป๋าเดินทาง 40,000 ฿/ครั้ง'
-                    ]
-                }
-            ];
-
-            const filtered = guides.filter(g => {
-                if (!query) return true;
-                return g.name.toLowerCase().includes(query)
-                    || g.tags.some(t => t.toLowerCase().includes(query))
-                    || g.bullets.some(b => b.toLowerCase().includes(query));
-            });
-
-            document.getElementById('guide-grid').innerHTML = filtered.map(g => `
-                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 card-shadow space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl ${g.color} text-white flex items-center justify-center font-heading text-[11px] font-bold shrink-0">${g.bank}</div>
-                        <div>
-                            <h3 class="font-bold text-sm text-slate-900 leading-tight">${g.name}</h3>
-                            <div class="flex flex-wrap gap-1 mt-1">
-                                ${g.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-medium">${t}</span>`).join('')}
-                            </div>
-                        </div>
-                    </div>
-                    <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4 leading-relaxed">
-                        ${g.bullets.map(b => `<li>${b}</li>`).join('')}
-                    </ul>
-                </div>
-            `).join('');
-        }
-
-        // ================= INITIALIZE =================
-        window.onload = () => {
-            renderOwnedCardsCheckboxes();
-            renderTmrwPills();
-            renderGuide();
-            calculateAll();
-            lucide.createIcons();
-        };
-    </script>
+            <div class="card-meta">${r.card.mileProgram} • ${r.card.feeNote}</div>
+            ${uniqueNotes.length ? `<div class="warn-tags">${uniqueNotes.map(n => `<span class="warn-tag ${n.includes('ยกเว้น') ? 'danger-tag' : ''}">${n}</span>`).join('')}</div>` : ''}
+          </div>
+          <div class="result-right">
+            <div class="main-metric">${mainText}</div>
+            <div class="sub-metric">${subText}</div>
+            <span class="rate-pill">ผลตอบแทนสุทธิ ${formatNum(ratePct, 2)}%</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function updatePlannerResults() {
+    const opts = getOpts();
+    let totalMonthly = 0;
+    selectedCats.forEach(id => totalMonthly += (monthlyAmounts[id] || 0));
+    const totalYearly = totalMonthly * 12;
+
+    document.getElementById('totalMonthlyText').textContent = `${formatNum(totalMonthly)} บาท`;
+    document.getElementById('totalYearlyText').textContent = `${formatNum(totalYearly)} บาท`;
+
+    const eligible = CARDS.filter(c => activePortfolio.has(c.id) && (!opts.hideFeeCards || !c.hasStrictFee));
+    const computed = eligible.map(card => {
+      let mMiles = 0, mCash = 0, mFx = 0, notes = [];
+      let tmrwCapUsed = 0;
+      let uobOneCapUsed = 0;
+
+      selectedCats.forEach(catId => {
+        const amt = monthlyAmounts[catId] || 0;
+        if (amt <= 0) return;
+        const res = calcSingleSpend(card.id, catId, amt, true, opts);
+        mMiles += res.miles;
+        mCash += res.cash;
+        mFx += res.fxFee;
+        notes.push(...res.notes);
+      });
+
+      if (card.id === 'uob_tmrw' && mCash > 2000) {
+        mCash = 2000;
+        notes.push('แตะเพดานรวม 2,000฿/เดือน');
+      }
+
+      const miles = mMiles * 12;
+      const cash = mCash * 12;
+      const fxFee = mFx * 12;
+      const netValue = (miles * opts.mileValue) + cash - fxFee;
+      return { card, miles, cash, fxFee, netValue, totalSpend: totalYearly, notes };
+    });
+
+    const sortedByNet = [...computed].sort((a, b) => b.netValue - a.netValue);
+    document.getElementById('bestCardAnnualText').textContent = sortedByNet.length
+      ? `${sortedByNet[0].card.name} (${formatNum(sortedByNet[0].netValue)}฿)`
+      : '-';
+
+    renderCardResults('plannerResults', computed, plannerGoal, opts.mileValue, 'ต่อปี');
+  }
+
+  function renderQuickSelect() {
+    const sel = document.getElementById('quickCategory');
+    sel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+  }
+
+  function updateQuickResults() {
+    const opts = getOpts();
+    const amount = parseFloat(document.getElementById('quickAmount').value) || 0;
+    const catId = document.getElementById('quickCategory').value;
+    const eligible = CARDS.filter(c => activePortfolio.has(c.id) && (!opts.hideFeeCards || !c.hasStrictFee));
+
+    const computed = eligible.map(card => {
+      const res = calcSingleSpend(card.id, catId, amount, false, opts);
+      const netValue = (res.miles * opts.mileValue) + res.cash - res.fxFee;
+      return { card, miles: res.miles, cash: res.cash, fxFee: res.fxFee, netValue, totalSpend: amount, notes: res.notes };
+    });
+
+    renderCardResults('quickResults', computed, quickGoal, opts.mileValue, 'ต่อรายการ');
+  }
+
+  function renderGuide() {
+    document.getElementById('guideGrid').innerHTML = CARDS.map(c => `
+      <div class="guide-card">
+        <h3><span>${c.name}</span><span class="bank-tag">${c.bank}</span></h3>
+        <ul>${c.guide.map(g => `<li>${g}</li>`).join('')}</ul>
+      </div>
+    `).join('');
+  }
+
+  function updateAll() {
+    updatePlannerResults();
+    updateQuickResults();
+  }
+
+  // Events
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      ['planner', 'quick', 'guide'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+    });
+  });
+
+  document.querySelectorAll('#plannerGoalBtns .goal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#plannerGoalBtns .goal-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      plannerGoal = btn.dataset.goal;
+      updatePlannerResults();
+    });
+  });
+
+  document.querySelectorAll('#quickGoalBtns .goal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#quickGoalBtns .goal-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      quickGoal = btn.dataset.goal;
+      updateQuickResults();
+    });
+  });
+
+  document.getElementById('togglePortfolioBtn').addEventListener('click', () => {
+    document.getElementById('portfolioCard').classList.toggle('hidden');
+  });
+  document.getElementById('selectAllCardsBtn').addEventListener('click', () => {
+    activePortfolio = new Set(CARDS.map(c => c.id));
+    renderPortfolio();
+    document.getElementById('togglePortfolioBtn').textContent = `เลือกบัตรที่คุณถืออยู่ (${activePortfolio.size}/${CARDS.length})`;
+    updateAll();
+  });
+  document.getElementById('resetPlannerBtn').addEventListener('click', () => {
+    selectedCats = ['general', 'dining', 'dept', 'online_th', 'super', 'mrt_amazon', 'seven', 'grab'];
+    CATEGORIES.forEach(c => monthlyAmounts[c.id] = c.defaultMonthly);
+    renderPlannerPills();
+    renderPlannerInputs();
+    updatePlannerResults();
+  });
+
+  ['mileValue', 'ttbSuperior', 'tmrwMission', 'hideFeeCards'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateAll);
+    document.getElementById(id).addEventListener('change', updateAll);
+  });
+  document.getElementById('quickAmount').addEventListener('input', updateQuickResults);
+  document.getElementById('quickCategory').addEventListener('change', updateQuickResults);
+
+  // Init
+  renderPortfolio();
+  renderPlannerPills();
+  renderPlannerInputs();
+  renderQuickSelect();
+  renderGuide();
+  updateAll();
+</script>
 </body>
 </html>
